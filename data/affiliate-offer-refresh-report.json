@@ -1,33 +1,32 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-11-15",
+  "checked_at": "2026-12-01",
   "method": "structured price data (JSON-LD Product offers, itemprop/product:price meta) read from each offer URL",
   "counts": {
-    "updated": 52,
-    "confirmed": 123,
+    "updated": 47,
+    "confirmed": 128,
     "no-structured-price": 25,
-    "implausible-change": 4,
+    "implausible-change": 3,
     "redirected-away": 1,
-    "unreachable": 4,
-    "from-price": 1
+    "unreachable": 6
   },
   "entries": [
     {
       "product_id": "karibu-sauna-sandra-6705",
       "merchant": "Demmelhuber",
       "url": "https://demmelhuber.net/karibu-massivholzsauna-sandra-1-45-x-1-45-m-6705",
-      "stored_price": 1653.11,
+      "stored_price": 1693.17,
       "outcome": "updated",
       "page_prices": [
-        1693.17
+        1682.8
       ]
     },
     {
       "product_id": "karibu-sauna-antonia-6717",
       "merchant": "Demmelhuber",
       "url": "https://demmelhuber.net/karibu-massivholzsauna-antonia-1-45-x-1-45-m-6717",
-      "stored_price": 1799.88,
-      "outcome": "updated",
+      "stored_price": 1694.38,
+      "outcome": "confirmed",
       "page_prices": [
         1694.38
       ]
@@ -36,10 +35,10 @@
       "product_id": "karibu-sauna-selena-6729",
       "merchant": "Demmelhuber",
       "url": "https://demmelhuber.net/karibu-massivholzsauna-selena-1-95-x-1-45-m-6729",
-      "stored_price": 1818.12,
+      "stored_price": 1821.22,
       "outcome": "updated",
       "page_prices": [
-        1821.22
+        1820.28
       ]
     },
     {
@@ -66,8 +65,8 @@
       "product_id": "karibu-sauna-fanja-85868",
       "merchant": "Demmelhuber",
       "url": "https://demmelhuber.net/karibu-sauna-fanja-1-96-x-1-51-m-59778",
-      "stored_price": 1920.74,
-      "outcome": "updated",
+      "stored_price": 2065.63,
+      "outcome": "confirmed",
       "page_prices": [
         2065.63
       ]
@@ -113,10 +112,10 @@
       "product_id": "karibu-saunahaus-hytti-1-exclusive-99937",
       "merchant": "Demmelhuber",
       "url": "https://demmelhuber.net/karibu-saunahaus-hytti-1-1-96-x-1-46-m-38-mm-93865",
-      "stored_price": 2150.26,
+      "stored_price": 2047.72,
       "outcome": "updated",
       "page_prices": [
-        2047.72
+        1986.75
       ]
     },
     {
@@ -147,18 +146,18 @@
       "product_id": "karibu-saunahaus-cuben-80796",
       "merchant": "Demmelhuber",
       "url": "https://demmelhuber.net/karibu-saunahaus-cuben-2-76-x-2-76-m-80796",
-      "stored_price": 3997.96,
+      "stored_price": 4371.67,
       "outcome": "updated",
       "page_prices": [
-        4371.67
+        4521.15
       ]
     },
     {
       "product_id": "karibu-saunahaus-cuben-80796",
       "merchant": "Demmelhuber",
       "url": "https://demmelhuber.net/karibu-saunahaus-cuben-2-76-x-2-76-m-terragrau-81132",
-      "stored_price": 4388.16,
-      "outcome": "updated",
+      "stored_price": 4784.17,
+      "outcome": "confirmed",
       "page_prices": [
         4784.17
       ]
@@ -168,9 +167,9 @@
       "merchant": "Demmelhuber",
       "url": "https://demmelhuber.net/karibu-saunahaus-ares-1-1-91-x-2-76-m-38-mm-222",
       "stored_price": 3658.29,
-      "outcome": "confirmed",
+      "outcome": "updated",
       "page_prices": [
-        3658.29
+        3546.66
       ]
     },
     {
@@ -227,10 +226,10 @@
       "product_id": "karibu-fasssauna-quadro-1-plus-35445m",
       "merchant": "Demmelhuber",
       "url": "https://demmelhuber.net/karibu-fasssauna-quadro-1-plus-2-42-x-1-75-m-38-mm-35447",
-      "stored_price": 2798,
+      "stored_price": 2756.03,
       "outcome": "updated",
       "page_prices": [
-        2756.03
+        2798
       ]
     },
     {
@@ -244,8 +243,8 @@
       "product_id": "karibu-saunahaus-hygge-86314",
       "merchant": "Demmelhuber",
       "url": "https://demmelhuber.net/karibu-saunahaus-hygge-5-08-x-2-76-cm-86314",
-      "stored_price": 5048.17,
-      "outcome": "updated",
+      "stored_price": 5567.22,
+      "outcome": "confirmed",
       "page_prices": [
         5567.22
       ]
@@ -254,10 +253,10 @@
       "product_id": "karibu-saunahaus-hygge-86314",
       "merchant": "Demmelhuber",
       "url": "https://demmelhuber.net/karibu-saunahaus-hygge-5-08-x-2-76-cm-terragrau-86313",
-      "stored_price": 5846.62,
+      "stored_price": 6417.28,
       "outcome": "updated",
       "page_prices": [
-        6417.28
+        6321.02
       ]
     },
     {
@@ -288,10 +287,10 @@
       "product_id": "karibu-saunahaus-skrollan-2-86299",
       "merchant": "Demmelhuber",
       "url": "https://demmelhuber.net/karibu-saunahaus-skrollan-2-3-37-x-2-31-cm-mit-vorraum-86294",
-      "stored_price": 3898.36,
+      "stored_price": 3882.26,
       "outcome": "updated",
       "page_prices": [
-        3882.26
+        3957.73
       ]
     },
     {
@@ -312,8 +311,8 @@
       "product_id": "karibu-saunahaus-skrollan-3-86304",
       "merchant": "Demmelhuber",
       "url": "https://demmelhuber.net/karibu-saunahaus-skrollan-3-3-96-x-2-31-cm-mit-vorraum-86311",
-      "stored_price": 4412.91,
-      "outcome": "updated",
+      "stored_price": 4490.62,
+      "outcome": "confirmed",
       "page_prices": [
         4490.62
       ]
@@ -322,8 +321,8 @@
       "product_id": "karibu-saunahaus-mainburg-1-35866",
       "merchant": "Demmelhuber",
       "url": "https://demmelhuber.net/karibu-saunahaus-mainburg-1-3-09-x-3-09-m-mit-vorraum-35863",
-      "stored_price": 4505.39,
-      "outcome": "updated",
+      "stored_price": 4990.41,
+      "outcome": "confirmed",
       "page_prices": [
         4990.41
       ]
@@ -332,8 +331,8 @@
       "product_id": "karibu-saunahaus-mainburg-4-36295",
       "merchant": "Demmelhuber",
       "url": "https://demmelhuber.net/karibu-saunahaus-mainburg-4-4-90-x-3-69-m-mit-vorraum-36292",
-      "stored_price": 5790.66,
-      "outcome": "updated",
+      "stored_price": 6186.66,
+      "outcome": "confirmed",
       "page_prices": [
         6186.66
       ]
@@ -342,8 +341,8 @@
       "product_id": "karibu-saunahaus-mainburg-5-36307",
       "merchant": "Demmelhuber",
       "url": "https://demmelhuber.net/karibu-saunahaus-mainburg-5-5-09-x-3-69-m-mit-vorraum-36298",
-      "stored_price": 6401.16,
-      "outcome": "updated",
+      "stored_price": 6797.16,
+      "outcome": "confirmed",
       "page_prices": [
         6797.16
       ]
@@ -372,10 +371,10 @@
       "product_id": "karibu-fasshaus-3-27454",
       "merchant": "Demmelhuber",
       "url": "https://demmelhuber.net/karibu-gartensauna-fasshaus-3-2-19-x-3-85-m-27453",
-      "stored_price": 3934.41,
+      "stored_price": 4459.1,
       "outcome": "updated",
       "page_prices": [
-        4459.1
+        4330.41
       ]
     },
     {
@@ -392,8 +391,8 @@
       "product_id": "karibu-fasshaus-2-27450",
       "merchant": "Demmelhuber",
       "url": "https://demmelhuber.net/karibu-gartensauna-fasshaus-2-2-19-x-2-95-m-27450",
-      "stored_price": 2903.16,
-      "outcome": "updated",
+      "stored_price": 3299.16,
+      "outcome": "confirmed",
       "page_prices": [
         3299.16
       ]
@@ -402,10 +401,10 @@
       "product_id": "karibu-saunahaus-angkor-2-182",
       "merchant": "Demmelhuber",
       "url": "https://demmelhuber.net/karibu-saunahaus-angkor-2-2-37-x-2-76-m-38-mm-182",
-      "stored_price": 3721.33,
+      "stored_price": 3711.67,
       "outcome": "updated",
       "page_prices": [
-        3711.67
+        3721.33
       ]
     },
     {
@@ -422,8 +421,8 @@
       "product_id": "karibu-sauna-askja",
       "merchant": "Demmelhuber",
       "url": "https://demmelhuber.net/karibu-sauna-askja-2-16-x-2-34-m-35230",
-      "stored_price": 2698.89,
-      "outcome": "updated",
+      "stored_price": 3004.24,
+      "outcome": "confirmed",
       "page_prices": [
         3004.24
       ]
@@ -443,27 +442,27 @@
       "merchant": "Demmelhuber",
       "url": "https://demmelhuber.net/karibu-massivholzsauna-tanami-2-36-x-1-84-m-40-mm-54467",
       "stored_price": 2643.11,
-      "outcome": "confirmed",
+      "outcome": "updated",
       "page_prices": [
-        2643.11
+        2690.44
       ]
     },
     {
       "product_id": "karibu-sauna-sonara",
       "merchant": "Demmelhuber",
       "url": "https://demmelhuber.net/karibu-massivholzsauna-sonara-2-36-x-1-84-m-40-mm-75819",
-      "stored_price": 2373.84,
+      "stored_price": 2601.86,
       "outcome": "updated",
       "page_prices": [
-        2601.86
+        2688.07
       ]
     },
     {
       "product_id": "karibu-sauna-malin",
       "merchant": "Demmelhuber",
       "url": "https://demmelhuber.net/karibu-sauna-malin-2-31-x-1-96-m-75782",
-      "stored_price": 2329.63,
-      "outcome": "updated",
+      "stored_price": 2601.86,
+      "outcome": "confirmed",
       "page_prices": [
         2601.86
       ]
@@ -472,18 +471,18 @@
       "product_id": "karibu-sauna-gobin",
       "merchant": "Demmelhuber",
       "url": "https://demmelhuber.net/karibu-sauna-gobin-2-31-x-1-96-m-75757",
-      "stored_price": 2288.37,
+      "stored_price": 2607.28,
       "outcome": "updated",
       "page_prices": [
-        2607.28
+        2605.06
       ]
     },
     {
       "product_id": "karibu-sauna-mojave",
       "merchant": "Demmelhuber",
       "url": "https://demmelhuber.net/karibu-massivholzsauna-mojave-1-96-x-1-96-m-40-mm-71394",
-      "stored_price": 2234.97,
-      "outcome": "updated",
+      "stored_price": 2478.12,
+      "outcome": "confirmed",
       "page_prices": [
         2478.12
       ]
@@ -492,18 +491,18 @@
       "product_id": "karibu-sauna-fiona-3",
       "merchant": "Demmelhuber",
       "url": "https://demmelhuber.net/karibu-sauna-fiona-3-2-31-x-1-96-m-49442",
-      "stored_price": 2205.87,
+      "stored_price": 2478.12,
       "outcome": "updated",
       "page_prices": [
-        2478.12
+        2550.17
       ]
     },
     {
       "product_id": "karibu-sauna-jarin",
       "merchant": "Demmelhuber",
       "url": "https://demmelhuber.net/karibu-sauna-jarin-1-96-x-1-96-m-71344",
-      "stored_price": 2164.62,
-      "outcome": "updated",
+      "stored_price": 2436.87,
+      "outcome": "confirmed",
       "page_prices": [
         2436.87
       ]
@@ -512,8 +511,8 @@
       "product_id": "karibu-sauna-sahib-1",
       "merchant": "Demmelhuber",
       "url": "https://demmelhuber.net/karibu-massivholzsauna-sahib-1-1-93-x-1-84-m-40-mm-75854",
-      "stored_price": 2186.71,
-      "outcome": "updated",
+      "stored_price": 2395.62,
+      "outcome": "confirmed",
       "page_prices": [
         2395.62
       ]
@@ -532,8 +531,8 @@
       "product_id": "karibu-sauna-horna",
       "merchant": "Demmelhuber",
       "url": "https://demmelhuber.net/karibu-sauna-horna-2-31-x-1-96-m-6196",
-      "stored_price": 2106.87,
-      "outcome": "updated",
+      "stored_price": 2379.12,
+      "outcome": "confirmed",
       "page_prices": [
         2379.12
       ]
@@ -542,8 +541,8 @@
       "product_id": "karibu-sauna-rodin",
       "merchant": "Demmelhuber",
       "url": "https://demmelhuber.net/karibu-sauna-rodin-1-96-x-1-96-m-75722",
-      "stored_price": 2145.33,
-      "outcome": "updated",
+      "stored_price": 2430,
+      "outcome": "confirmed",
       "page_prices": [
         2430
       ]
@@ -552,8 +551,8 @@
       "product_id": "karibu-sauna-nybro",
       "merchant": "Demmelhuber",
       "url": "https://demmelhuber.net/karibu-sauna-nybro-2-31-x-1-96-m-6195",
-      "stored_price": 2065.63,
-      "outcome": "updated",
+      "stored_price": 2337.87,
+      "outcome": "confirmed",
       "page_prices": [
         2337.87
       ]
@@ -562,8 +561,8 @@
       "product_id": "karibu-sauna-lilja",
       "merchant": "Demmelhuber",
       "url": "https://demmelhuber.net/karibu-sauna-lilja-1-96-x-1-70-m-59781",
-      "stored_price": 2058.64,
-      "outcome": "updated",
+      "stored_price": 2189.37,
+      "outcome": "confirmed",
       "page_prices": [
         2189.37
       ]
@@ -573,9 +572,9 @@
       "merchant": "Demmelhuber",
       "url": "https://demmelhuber.net/karibu-sauna-siirin-1-96-x-1-7-m-71369",
       "stored_price": 2313.11,
-      "outcome": "confirmed",
+      "outcome": "updated",
       "page_prices": [
-        2313.11
+        2386.66
       ]
     },
     {
@@ -596,8 +595,8 @@
       "product_id": "karibu-mainburg-3-36285",
       "merchant": "Demmelhuber",
       "url": "https://demmelhuber.net/karibu-saunahaus-mainburg-3-3-69-x-3-69-m-mit-vorraum-36278",
-      "stored_price": 5529.32,
-      "outcome": "updated",
+      "stored_price": 5526.66,
+      "outcome": "confirmed",
       "page_prices": [
         5526.66
       ]
@@ -643,10 +642,10 @@
       "product_id": "karibu-sauna-ainur-6105",
       "merchant": "Demmelhuber",
       "url": "https://demmelhuber.net/karibu-sauna-ainur-2-31-x-1-96-m-6098",
-      "stored_price": 3152.6,
+      "stored_price": 3105.31,
       "outcome": "updated",
       "page_prices": [
-        3105.31
+        3162.84
       ]
     },
     {
@@ -654,27 +653,27 @@
       "merchant": "Demmelhuber",
       "url": "https://demmelhuber.net/karibu-sauna-airi-1-96-x-1-96-m-34291",
       "stored_price": 2862.41,
-      "outcome": "confirmed",
+      "outcome": "updated",
       "page_prices": [
-        2862.41
+        2947.12
       ]
     },
     {
       "product_id": "karibu-sauna-amara-71286",
       "merchant": "Demmelhuber",
       "url": "https://demmelhuber.net/karibu-massivholzsauna-amara-2-36-x-1-84-m-40-mm-71285",
-      "stored_price": 2643.11,
+      "stored_price": 2987.51,
       "outcome": "updated",
       "page_prices": [
-        2987.51
+        2942.7
       ]
     },
     {
       "product_id": "karibu-sauna-amelia-1-66744",
       "merchant": "Demmelhuber",
       "url": "https://demmelhuber.net/karibu-sauna-amelia-1-1-96-x-1-70-m-66743",
-      "stored_price": 2101.99,
-      "outcome": "updated",
+      "stored_price": 1374.99,
+      "outcome": "confirmed",
       "page_prices": [
         1374.99
       ]
@@ -683,8 +682,8 @@
       "product_id": "karibu-sauna-amelia-3-66762",
       "merchant": "Demmelhuber",
       "url": "https://demmelhuber.net/karibu-sauna-amelia-3-2-31-x-1-96-m-66760",
-      "stored_price": 2288.37,
-      "outcome": "updated",
+      "stored_price": 2635.86,
+      "outcome": "confirmed",
       "page_prices": [
         2635.86
       ]
@@ -693,8 +692,8 @@
       "product_id": "karibu-sauna-arvika-6219",
       "merchant": "Demmelhuber",
       "url": "https://demmelhuber.net/karibu-sauna-arvika-2-31-x-2-31-m-6197",
-      "stored_price": 2227.08,
-      "outcome": "updated",
+      "stored_price": 2420.38,
+      "outcome": "confirmed",
       "page_prices": [
         2420.38
       ]
@@ -704,9 +703,9 @@
       "merchant": "Demmelhuber",
       "url": "https://demmelhuber.net/karibu-sauna-avari-1-1-55-x-1-22-m-93002",
       "stored_price": 1735.63,
-      "outcome": "confirmed",
+      "outcome": "updated",
       "page_prices": [
-        1735.63
+        1782.85
       ]
     },
     {
@@ -714,9 +713,9 @@
       "merchant": "Demmelhuber",
       "url": "https://demmelhuber.net/karibu-sauna-avari-2-2-16-x-1-22-m-93006",
       "stored_price": 2024.38,
-      "outcome": "confirmed",
+      "outcome": "updated",
       "page_prices": [
-        2024.38
+        2028.12
       ]
     },
     {
@@ -833,9 +832,9 @@
       "merchant": "Saunaloft",
       "url": "https://shop-saunaloft.de/fasssauna-fjora-quadratisch",
       "stored_price": 2379,
-      "outcome": "confirmed",
+      "outcome": "updated",
       "page_prices": [
-        2379
+        2209
       ]
     },
     {
@@ -1214,9 +1213,9 @@
       "merchant": "GartenHausfabrik",
       "url": "https://www.gartenhausfabrik.de/Fjordholz-Saunahaus-Modell-Arcos-M",
       "stored_price": 5039,
-      "outcome": "confirmed",
+      "outcome": "updated",
       "page_prices": [
-        5039
+        5294
       ]
     },
     {
@@ -1224,9 +1223,9 @@
       "merchant": "GartenHausfabrik",
       "url": "https://www.gartenhausfabrik.de/Fjordholz-Saunahaus-Modell-Arcos-S",
       "stored_price": 5779,
-      "outcome": "confirmed",
+      "outcome": "updated",
       "page_prices": [
-        5779
+        6071
       ]
     },
     {
@@ -1234,9 +1233,9 @@
       "merchant": "GartenHausfabrik",
       "url": "https://www.gartenhausfabrik.de/Fjordholz-Mini-Fass-Sauna-Modell-Cubus-1",
       "stored_price": 1559,
-      "outcome": "from-price",
+      "outcome": "updated",
       "page_prices": [
-        1659
+        1743
       ]
     },
     {
@@ -1244,9 +1243,9 @@
       "merchant": "GartenHausfabrik",
       "url": "https://www.gartenhausfabrik.de/Fass-Kombisauna-Modell-Luxe-Micro-Kombi",
       "stored_price": 4199,
-      "outcome": "confirmed",
+      "outcome": "updated",
       "page_prices": [
-        4199
+        4412
       ]
     },
     {
@@ -1254,9 +1253,9 @@
       "merchant": "GartenHausfabrik",
       "url": "https://www.gartenhausfabrik.de/Fass-Sauna-Modell-Cubus-2",
       "stored_price": 3449,
-      "outcome": "confirmed",
+      "outcome": "updated",
       "page_prices": [
-        3449
+        3623
       ]
     },
     {
@@ -1264,17 +1263,17 @@
       "merchant": "GartenHausfabrik",
       "url": "https://www.gartenhausfabrik.de/Fass-Sauna-Modell-Cubus-3",
       "stored_price": 5289,
-      "outcome": "confirmed",
+      "outcome": "updated",
       "page_prices": [
-        5289
+        5557
       ]
     },
     {
       "product_id": "saunaloft-tyla-144-5x130",
       "merchant": "Saunaloft",
       "url": "https://shop-saunaloft.de/premium-massivholzsauna-tyla-massanfertigung/sw10348.52",
-      "stored_price": 3199,
-      "outcome": "updated",
+      "stored_price": 3489,
+      "outcome": "confirmed",
       "page_prices": [
         3489
       ]
@@ -1314,9 +1313,9 @@
       "merchant": "GartenHausfabrik",
       "url": "https://gartenhausfabrik.de/Design-Saunahaus-Modell-Kalle",
       "stored_price": 7419,
-      "outcome": "confirmed",
+      "outcome": "updated",
       "page_prices": [
-        7419
+        7795
       ]
     },
     {
@@ -1324,9 +1323,9 @@
       "merchant": "GartenHausfabrik",
       "url": "https://gartenhausfabrik.de/Fjordholz-Design-Saunahaus-Modell-Kalle-L",
       "stored_price": 9669,
-      "outcome": "confirmed",
+      "outcome": "updated",
       "page_prices": [
-        9669
+        10158
       ]
     },
     {
@@ -1334,9 +1333,9 @@
       "merchant": "GartenHausfabrik",
       "url": "https://gartenhausfabrik.de/Fass-Sauna-Fite",
       "stored_price": 5349,
-      "outcome": "confirmed",
+      "outcome": "updated",
       "page_prices": [
-        5349
+        5619
       ]
     },
     {
@@ -1344,9 +1343,9 @@
       "merchant": "GartenHausfabrik",
       "url": "https://gartenhausfabrik.de/Fass-Sauna-Jona",
       "stored_price": 7159,
-      "outcome": "implausible-change",
+      "outcome": "updated",
       "page_prices": [
-        4519
+        4748
       ]
     },
     {
@@ -1354,9 +1353,9 @@
       "merchant": "GartenHausfabrik",
       "url": "https://gartenhausfabrik.de/Fass-Sauna-Ida",
       "stored_price": 7729,
-      "outcome": "confirmed",
+      "outcome": "updated",
       "page_prices": [
-        7729
+        8120
       ]
     },
     {
@@ -1364,9 +1363,9 @@
       "merchant": "GartenHausfabrik",
       "url": "https://gartenhausfabrik.de/Fjordholz-Design-Saunahaus-Siiri",
       "stored_price": 8619,
-      "outcome": "confirmed",
+      "outcome": "updated",
       "page_prices": [
-        8619
+        9056
       ]
     },
     {
@@ -1374,9 +1373,9 @@
       "merchant": "GartenHausfabrik",
       "url": "https://gartenhausfabrik.de/Fjordholz-Saunahaus-Modell-Paradiso-Black-Edition",
       "stored_price": 7839,
-      "outcome": "confirmed",
+      "outcome": "updated",
       "page_prices": [
-        7839
+        8235
       ]
     },
     {
@@ -1386,7 +1385,7 @@
       "stored_price": 6439,
       "outcome": "implausible-change",
       "page_prices": [
-        3929
+        4128
       ]
     },
     {
@@ -1394,9 +1393,9 @@
       "merchant": "GartenHausfabrik",
       "url": "https://gartenhausfabrik.de/Fjordholz-Fass-Sauna-Modell-Bus-130-Standard",
       "stored_price": 3069,
-      "outcome": "confirmed",
+      "outcome": "updated",
       "page_prices": [
-        3069
+        3224
       ]
     },
     {
@@ -1404,9 +1403,9 @@
       "merchant": "GartenHausfabrik",
       "url": "https://gartenhausfabrik.de/Fjordholz-Fass-Sauna-Modell-Bus-160-Standard",
       "stored_price": 3369,
-      "outcome": "confirmed",
+      "outcome": "updated",
       "page_prices": [
-        3369
+        3539
       ]
     },
     {
@@ -1414,9 +1413,9 @@
       "merchant": "GartenHausfabrik",
       "url": "https://gartenhausfabrik.de/Fass-Sauna-Modell-Icon-200-S-Fichte",
       "stored_price": 4099,
-      "outcome": "confirmed",
+      "outcome": "updated",
       "page_prices": [
-        4099
+        4306
       ]
     },
     {
@@ -1424,9 +1423,9 @@
       "merchant": "GartenHausfabrik",
       "url": "https://gartenhausfabrik.de/Fass-Sauna-Modell-Icon-220-Thermo",
       "stored_price": 5829,
-      "outcome": "confirmed",
+      "outcome": "updated",
       "page_prices": [
-        5829
+        6124
       ]
     },
     {
@@ -1434,9 +1433,9 @@
       "merchant": "GartenHausfabrik",
       "url": "https://gartenhausfabrik.de/Fass-Sauna-Modell-Icon-385-Thermo",
       "stored_price": 8609,
-      "outcome": "confirmed",
+      "outcome": "updated",
       "page_prices": [
-        8609
+        9044
       ]
     },
     {
@@ -1446,7 +1445,7 @@
       "stored_price": 6479,
       "outcome": "implausible-change",
       "page_prices": [
-        3959
+        4160
       ]
     },
     {
@@ -1504,10 +1503,8 @@
       "merchant": "Saunaloft",
       "url": "https://shop-saunaloft.de/finnische-sauna-awt-e1804c-aus-pinienholz-/-120-x-120/14926-1",
       "stored_price": 2089,
-      "outcome": "confirmed",
-      "page_prices": [
-        2089
-      ]
+      "outcome": "unreachable",
+      "detail": "HTTP 404"
     },
     {
       "product_id": "awt-e1804a",
@@ -1533,10 +1530,10 @@
       "product_id": "artsauna-espoo150-premium",
       "merchant": "Saunaloft",
       "url": "https://shop-saunaloft.de/finnische-sauna-espoo-150-aus-hemlockholz-/-150-x-150-x-200",
-      "stored_price": 1349,
+      "stored_price": 1249,
       "outcome": "updated",
       "page_prices": [
-        1249
+        1409
       ]
     },
     {
@@ -1672,10 +1669,8 @@
       "merchant": "Wellness-Point",
       "url": "https://wellness-point.com/produkte/detail/infrarotkabine_helsinki_beta.html",
       "stored_price": 2099,
-      "outcome": "confirmed",
-      "page_prices": [
-        2099
-      ]
+      "outcome": "unreachable",
+      "detail": "HTTP 404"
     },
     {
       "product_id": "wellness-point-infrarotkabine-oslo-alpha",
@@ -1741,10 +1736,10 @@
       "product_id": "karibu-sauna-infrarot-asta-6700",
       "merchant": "Demmelhuber",
       "url": "https://demmelhuber.net/karibu-infrarotkabine-asta-2-31-x-2-31-m-6700",
-      "stored_price": 4057.83,
+      "stored_price": 4037.37,
       "outcome": "updated",
       "page_prices": [
-        4037.37
+        4189.21
       ]
     },
     {
@@ -1761,8 +1756,8 @@
       "product_id": "karibu-sauna-jada-6806",
       "merchant": "Demmelhuber",
       "url": "https://demmelhuber.net/karibu-massivholzsauna-jada-2-24-x-1-6-m-6806",
-      "stored_price": 1824.22,
-      "outcome": "updated",
+      "stored_price": 2101.01,
+      "outcome": "confirmed",
       "page_prices": [
         2101.01
       ]
@@ -1781,8 +1776,8 @@
       "product_id": "karibu-sauna-tabea-6816",
       "merchant": "Demmelhuber",
       "url": "https://demmelhuber.net/karibu-massivholzsauna-tabea-1-96-x-1-96-m-6816",
-      "stored_price": 2023.18,
-      "outcome": "updated",
+      "stored_price": 2299.98,
+      "outcome": "confirmed",
       "page_prices": [
         2299.98
       ]
@@ -1792,27 +1787,27 @@
       "merchant": "Demmelhuber",
       "url": "https://demmelhuber.net/karibu-infrarotkabine-ava-2-31-x-1-96-m-6692",
       "stored_price": 3649.62,
-      "outcome": "confirmed",
+      "outcome": "updated",
       "page_prices": [
-        3649.62
+        3782.4
       ]
     },
     {
       "product_id": "karibu-sauna-alcinda-2-2503",
       "merchant": "Demmelhuber",
       "url": "https://demmelhuber.net/karibu-sauna-alcinda-2-2-31-x-2-31-m-2503",
-      "stored_price": 2791.34,
+      "stored_price": 3164.81,
       "outcome": "updated",
       "page_prices": [
-        3164.81
+        3117.34
       ]
     },
     {
       "product_id": "karibu-sauna-bodo-6208",
       "merchant": "Demmelhuber",
       "url": "https://demmelhuber.net/karibu-sauna-bodo-1-96-x-1-78-m-6208",
-      "stored_price": 2057.38,
-      "outcome": "updated",
+      "stored_price": 2118.74,
+      "outcome": "confirmed",
       "page_prices": [
         2118.74
       ]
@@ -1841,18 +1836,18 @@
       "product_id": "karibu-sauna-fiona-1-59672",
       "merchant": "Demmelhuber",
       "url": "https://demmelhuber.net/karibu-sauna-fiona-1-1-96-x-1-51-m-59672",
-      "stored_price": 1875.87,
+      "stored_price": 2148.12,
       "outcome": "updated",
       "page_prices": [
-        2148.12
+        2199.51
       ]
     },
     {
       "product_id": "karibu-sauna-fiona-2-52595",
       "merchant": "Demmelhuber",
       "url": "https://demmelhuber.net/karibu-sauna-fiona-2-1-96-x-1-70-m-52595",
-      "stored_price": 1977.32,
-      "outcome": "updated",
+      "stored_price": 2284.22,
+      "outcome": "confirmed",
       "page_prices": [
         2284.22
       ]
@@ -1901,8 +1896,8 @@
       "product_id": "karibu-sauna-oulu-6211",
       "merchant": "Demmelhuber",
       "url": "https://demmelhuber.net/karibu-sauna-oulu-1-96-x-1-96-m-6211",
-      "stored_price": 2009.4,
-      "outcome": "updated",
+      "stored_price": 2255.37,
+      "outcome": "confirmed",
       "page_prices": [
         2255.37
       ]
@@ -1931,8 +1926,8 @@
       "product_id": "karibu-sauna-tonja-85844",
       "merchant": "Demmelhuber",
       "url": "https://demmelhuber.net/karibu-sauna-tonja-1-70-x-1-51-m-85844",
-      "stored_price": 1860.67,
-      "outcome": "updated",
+      "stored_price": 1999.54,
+      "outcome": "confirmed",
       "page_prices": [
         1999.54
       ]
@@ -1961,38 +1956,38 @@
       "product_id": "karibu-saunahaus-angkor-1-179",
       "merchant": "Demmelhuber",
       "url": "https://demmelhuber.net/karibu-saunahaus-angkor-1-1-91-x-2-76-m-38-mm-179",
-      "stored_price": 4078.99,
+      "stored_price": 3556.83,
       "outcome": "updated",
       "page_prices": [
-        3556.83
+        3464.16
       ]
     },
     {
       "product_id": "karibu-saunahaus-ares-3-341",
       "merchant": "Demmelhuber",
       "url": "https://demmelhuber.net/karibu-saunahaus-ares-3-2-77-x-2-76-m-38-mm-341",
-      "stored_price": 4124.16,
+      "stored_price": 4212.85,
       "outcome": "updated",
       "page_prices": [
-        4212.85
+        4149.66
       ]
     },
     {
       "product_id": "karibu-sauna-jutta-6183",
       "merchant": "Demmelhuber",
       "url": "https://demmelhuber.net/karibu-massivholzsauna-jutta-1-96-x-1-96-m-6183",
-      "stored_price": 1971.97,
+      "stored_price": 2194.58,
       "outcome": "updated",
       "page_prices": [
-        2194.58
+        2189.37
       ]
     },
     {
       "product_id": "karibu-sauna-daria-59780",
       "merchant": "Demmelhuber",
       "url": "https://demmelhuber.net/karibu-sauna-daria-1-96-x-1-70-m-59780",
-      "stored_price": 1999.63,
-      "outcome": "updated",
+      "stored_price": 2148.12,
+      "outcome": "confirmed",
       "page_prices": [
         2148.12
       ]
@@ -2001,8 +1996,8 @@
       "product_id": "karibu-sauna-nanja-59777",
       "merchant": "Demmelhuber",
       "url": "https://demmelhuber.net/karibu-sauna-nanja-1-51-x-1-51-m-59777",
-      "stored_price": 1752.12,
-      "outcome": "updated",
+      "stored_price": 1900.62,
+      "outcome": "confirmed",
       "page_prices": [
         1900.62
       ]

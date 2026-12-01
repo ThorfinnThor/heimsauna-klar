@@ -1,18 +1,18 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-11-15",
+  "checked_at": "2026-12-01",
   "method": "structured price data (JSON-LD Product offers, itemprop/product:price meta) read from each offer URL",
   "counts": {
     "from-price": 39,
     "ambiguous-variants": 18,
     "redirected-away": 1,
-    "unreachable": 4,
-    "unavailable": 6,
-    "confirmed": 318,
-    "updated": 1,
+    "unreachable": 12,
+    "unavailable": 5,
+    "confirmed": 284,
+    "updated": 20,
+    "sale": 8,
     "no-structured-price": 1,
-    "sale": 1,
-    "implausible-change": 2
+    "implausible-change": 3
   },
   "entries": [
     {
@@ -243,7 +243,7 @@
       "stored_price": 2197.26,
       "outcome": "ambiguous-variants",
       "page_prices": [
-        1917,
+        1877,
         1972,
         2033,
         2088,
@@ -323,10 +323,10 @@
       "product_id": "weka-infrarotkabine-tanilla-137x99",
       "merchant": "Mein-Saunashop",
       "url": "https://www.mein-saunashop.de/weka-infrarot-kabine-tanilla-2-543-gr-2-inkl-lendenstuetze",
-      "stored_price": 2253.35,
+      "stored_price": 2300,
       "outcome": "updated",
       "page_prices": [
-        2300
+        2298.95
       ]
     },
     {
@@ -334,9 +334,9 @@
       "merchant": "WEKA",
       "url": "https://www.weka-holzbau.com/de/p/infrarotkabine-vaala-99x98-naturbelassen/550.1010.19.30",
       "stored_price": 1648.99,
-      "outcome": "confirmed",
+      "outcome": "sale",
       "page_prices": [
-        1648.99
+        1349
       ]
     },
     {
@@ -473,7 +473,7 @@
       "stored_price": 2144.87,
       "outcome": "ambiguous-variants",
       "page_prices": [
-        1917,
+        1877,
         1972,
         2033,
         2088,
@@ -500,8 +500,8 @@
       "stored_price": 3500,
       "outcome": "ambiguous-variants",
       "page_prices": [
-        3849.9,
-        4249.9
+        3800,
+        4200
       ]
     },
     {
@@ -521,8 +521,8 @@
       "stored_price": 5310,
       "outcome": "ambiguous-variants",
       "page_prices": [
-        5649.95,
-        5949.9
+        5600,
+        5900
       ]
     },
     {
@@ -550,9 +550,9 @@
       "merchant": "WEKA",
       "url": "https://www.weka-holzbau.com/de/p/saunahaus-kuopio-wekaline-238x238-naturbelassen/533.2525.60100",
       "stored_price": 3969,
-      "outcome": "confirmed",
+      "outcome": "updated",
       "page_prices": [
-        3969
+        4799
       ]
     },
     {
@@ -1144,10 +1144,8 @@
       "merchant": "Karibu",
       "url": "https://en.karibu.de/saunahaus-olbia-inkl.-9kw-bio-ofen-und-steuerung-easy/66608",
       "stored_price": 5999.99,
-      "outcome": "confirmed",
-      "page_prices": [
-        5999.99
-      ]
+      "outcome": "unreachable",
+      "detail": "HTTP 404"
     },
     {
       "product_id": "karibu-saunahaus-mainburg-4-36293",
@@ -1700,8 +1698,8 @@
       "product_id": "harvia-kammi-barrel-large",
       "merchant": "Harvia",
       "url": "https://shop.harvia.com/de-de/product/KAMMI-BAR-220/kammi-barrel-large",
-      "stored_price": 3490,
-      "outcome": "sale",
+      "stored_price": 3190,
+      "outcome": "confirmed",
       "page_prices": [
         3190
       ]
@@ -1841,9 +1839,9 @@
       "merchant": "Harvia",
       "url": "https://shop.harvia.com/de-de/product/SGV1210MT/soma-sienna-duo",
       "stored_price": 1690,
-      "outcome": "confirmed",
+      "outcome": "updated",
       "page_prices": [
-        1690
+        1990
       ]
     },
     {
@@ -1919,9 +1917,9 @@
       "merchant": "WEKA",
       "url": "https://www.weka-holzbau.com/de/p/massivholz-elementsauna-kemi-188x188-glastuer/529.2020.30100",
       "stored_price": 2769,
-      "outcome": "confirmed",
+      "outcome": "updated",
       "page_prices": [
-        2769
+        3699
       ]
     },
     {
@@ -1929,9 +1927,9 @@
       "merchant": "WEKA",
       "url": "https://www.weka-holzbau.com/de/p/massivholz-elementsauna-kemi-238x188-glastuer/529.2520.30100",
       "stored_price": 3189,
-      "outcome": "confirmed",
+      "outcome": "updated",
       "page_prices": [
-        3189
+        4249
       ]
     },
     {
@@ -1939,9 +1937,9 @@
       "merchant": "WEKA",
       "url": "https://www.weka-holzbau.com/de/p/massivholz-elementsauna-kemi-eck-188x140-eckeinstieg-glastuer/528.2015.30102",
       "stored_price": 2319,
-      "outcome": "confirmed",
+      "outcome": "updated",
       "page_prices": [
-        2319
+        3099
       ]
     },
     {
@@ -1949,9 +1947,9 @@
       "merchant": "WEKA",
       "url": "https://www.weka-holzbau.com/de/p/massivholz-elementsauna-kemi-eck-188x188-eckeinstieg-glastuer/528.2020.30102",
       "stored_price": 2919,
-      "outcome": "confirmed",
+      "outcome": "updated",
       "page_prices": [
-        2919
+        3899
       ]
     },
     {
@@ -1979,9 +1977,9 @@
       "merchant": "WEKA",
       "url": "https://www.weka-holzbau.com/de/p/massivholzsauna-bergen-196x195-fenster-glastuer/530.2020.42100",
       "stored_price": 2289,
-      "outcome": "confirmed",
+      "outcome": "updated",
       "page_prices": [
-        2289
+        3048.99
       ]
     },
     {
@@ -1989,9 +1987,9 @@
       "merchant": "WEKA",
       "url": "https://www.weka-holzbau.com/de/p/massivholzsauna-bergen-246x195-fenster-glastuer/531.2520.42100",
       "stored_price": 3069,
-      "outcome": "confirmed",
+      "outcome": "updated",
       "page_prices": [
-        3069
+        4099
       ]
     },
     {
@@ -1999,9 +1997,9 @@
       "merchant": "WEKA",
       "url": "https://www.weka-holzbau.com/de/p/massivholzsauna-turku-195x195-fenster-eckeinstieg-glastuer/536.2020.42100",
       "stored_price": 3999,
-      "outcome": "confirmed",
+      "outcome": "sale",
       "page_prices": [
-        3999
+        3499
       ]
     },
     {
@@ -2009,9 +2007,9 @@
       "merchant": "WEKA",
       "url": "https://www.weka-holzbau.com/de/p/massivholzsauna-turku-245x195-fenster-eckeinstieg-glastuer/536.2520.42100",
       "stored_price": 3069,
-      "outcome": "confirmed",
+      "outcome": "updated",
       "page_prices": [
-        3069
+        4099
       ]
     },
     {
@@ -2019,9 +2017,9 @@
       "merchant": "WEKA",
       "url": "https://www.weka-holzbau.com/de/p/massivholzsauna-cubilis-wekaline-195x145-fenster-glastuer/536.2015.52102",
       "stored_price": 3519,
-      "outcome": "confirmed",
+      "outcome": "updated",
       "page_prices": [
-        3519
+        4699
       ]
     },
     {
@@ -2029,9 +2027,9 @@
       "merchant": "WEKA",
       "url": "https://www.weka-holzbau.com/de/p/massivholzsauna-cubilis-wekaline-195x195-fenster-glastuer/536.2020.52102",
       "stored_price": 3749,
-      "outcome": "confirmed",
+      "outcome": "updated",
       "page_prices": [
-        3749
+        4999
       ]
     },
     {
@@ -2049,9 +2047,9 @@
       "merchant": "WEKA",
       "url": "https://www.weka-holzbau.com/de/p/saunahaus-farsund-390x187-glastuer-ruheraum-fenster-naturbelassen/533.3920.80100",
       "stored_price": 4118.99,
-      "outcome": "confirmed",
+      "outcome": "updated",
       "page_prices": [
-        4118.99
+        4999
       ]
     },
     {
@@ -2139,9 +2137,9 @@
       "merchant": "WEKA",
       "url": "https://www.weka-holzbau.com/de/p/saunahaus-salo-601x298-einzeltuer-anbau-grau/213.3030.45294",
       "stored_price": 5819,
-      "outcome": "confirmed",
+      "outcome": "updated",
       "page_prices": [
-        5819
+        7759
       ]
     },
     {
@@ -2149,9 +2147,9 @@
       "merchant": "WEKA",
       "url": "https://www.weka-holzbau.com/de/p/infrarotkabine-hamina-108-00x102-50-ganzglastuer-halogenspot-naturbelassen/558.1010.00.00",
       "stored_price": 2249,
-      "outcome": "confirmed",
+      "outcome": "updated",
       "page_prices": [
-        2249
+        2999
       ]
     },
     {
@@ -2159,9 +2157,9 @@
       "merchant": "WEKA",
       "url": "https://www.weka-holzbau.com/de/p/infrarotkabine-hamina-136-50x102-50-ganzglastuer-halogenspot-naturbelassen/558.1310.00.00",
       "stored_price": 3499,
-      "outcome": "confirmed",
+      "outcome": "sale",
       "page_prices": [
-        3499
+        2999
       ]
     },
     {
@@ -2189,9 +2187,9 @@
       "merchant": "WEKA",
       "url": "https://www.weka-holzbau.com/de/p/infrarotkabine-osby-eck-200x138-2-fensterelemente-eckeinstieg-weiss/557.1913.00.00",
       "stored_price": 3219,
-      "outcome": "confirmed",
+      "outcome": "updated",
       "page_prices": [
-        3219
+        4299.01
       ]
     },
     {
@@ -2199,9 +2197,9 @@
       "merchant": "WEKA",
       "url": "https://www.weka-holzbau.com/de/p/infrarotkabine-ranua-109x98-ganzglastuer-naturbelassen/548.1010.42.00",
       "stored_price": 2069.01,
-      "outcome": "confirmed",
+      "outcome": "updated",
       "page_prices": [
-        2069.01
+        2759
       ]
     },
     {
@@ -2219,9 +2217,9 @@
       "merchant": "WEKA",
       "url": "https://www.weka-holzbau.com/de/p/infrarotkabine-tanilla-108x99-ganzglastuer-naturbelassen/543.1010.33.20",
       "stored_price": 2199,
-      "outcome": "implausible-change",
+      "outcome": "updated",
       "page_prices": [
-        1399
+        1798.99
       ]
     },
     {
@@ -2229,9 +2227,9 @@
       "merchant": "WEKA",
       "url": "https://www.weka-holzbau.com/de/p/infrarotkabine-vaala-127x98-steuerung-ganzglastuer-naturbelassen/550.1310.19.30",
       "stored_price": 1899,
-      "outcome": "confirmed",
+      "outcome": "sale",
       "page_prices": [
-        1899
+        1549
       ]
     },
     {
@@ -2239,9 +2237,9 @@
       "merchant": "WEKA",
       "url": "https://www.weka-holzbau.com/de/p/infrarotsauna-uppsala-212x121-3-6-kw-klassik-glastuer/547.2012.13.00",
       "stored_price": 4199,
-      "outcome": "confirmed",
+      "outcome": "updated",
       "page_prices": [
-        4199
+        5599
       ]
     },
     {
@@ -2269,9 +2267,9 @@
       "merchant": "WEKA",
       "url": "https://www.weka-holzbau.com/de/p/elementsauna-kaarina-151x192-glastuer/506.1520.10100",
       "stored_price": 1599,
-      "outcome": "confirmed",
+      "outcome": "implausible-change",
       "page_prices": [
-        1599
+        2499
       ]
     },
     {
@@ -2279,9 +2277,9 @@
       "merchant": "WEKA",
       "url": "https://www.weka-holzbau.com/de/p/elementsauna-kaarina-175x192-2-fenster-glastuer/506.1820.50100",
       "stored_price": 2999,
-      "outcome": "confirmed",
+      "outcome": "sale",
       "page_prices": [
-        2999
+        2699
       ]
     },
     {
@@ -2289,9 +2287,9 @@
       "merchant": "WEKA",
       "url": "https://www.weka-holzbau.com/de/p/elementsauna-halmstad-192x175-glastuer/506.2018.10100",
       "stored_price": 2599,
-      "outcome": "confirmed",
+      "outcome": "sale",
       "page_prices": [
-        2599
+        2299
       ]
     },
     {
@@ -2299,9 +2297,9 @@
       "merchant": "WEKA",
       "url": "https://www.weka-holzbau.com/de/p/elementsauna-halmstad-192x175-holztuer/506.2018.00.00",
       "stored_price": 1599,
-      "outcome": "confirmed",
+      "outcome": "implausible-change",
       "page_prices": [
-        1599
+        2299
       ]
     },
     {
@@ -2309,9 +2307,9 @@
       "merchant": "WEKA",
       "url": "https://www.weka-holzbau.com/de/p/massivholz-elementsauna-laukkala-139x139-saunaleuchte-glastuer/528.1515.50.01",
       "stored_price": 2199,
-      "outcome": "confirmed",
+      "outcome": "sale",
       "page_prices": [
-        2199
+        1999
       ]
     },
     {
@@ -2319,9 +2317,9 @@
       "merchant": "WEKA",
       "url": "https://www.weka-holzbau.com/de/p/massivholz-elementsauna-laukkala-187x188-glastuer/528.2015.51.02",
       "stored_price": 1499,
-      "outcome": "confirmed",
+      "outcome": "implausible-change",
       "page_prices": [
-        1499
+        2199
       ]
     },
     {
@@ -2389,9 +2387,9 @@
       "merchant": "WEKA",
       "url": "https://www.weka-holzbau.com/de/p/saunahaus-kurikka-298x298-einzeltuer-2-fenster-naturbelassen/149.3030.10.46",
       "stored_price": 6699,
-      "outcome": "confirmed",
+      "outcome": "sale",
       "page_prices": [
-        6699
+        5999
       ]
     },
     {
@@ -3569,30 +3567,24 @@
       "merchant": "Mobiba Deutschland",
       "url": "https://mobibadeutschland.de/zeltsauna-mobiba-mb-10-m3",
       "stored_price": 520,
-      "outcome": "confirmed",
-      "page_prices": [
-        520
-      ]
+      "outcome": "unreachable",
+      "detail": "TypeError"
     },
     {
       "product_id": "mobiba-mb-103-m3-firmentarnung",
       "merchant": "Mobiba Deutschland",
       "url": "https://mobibadeutschland.de/mobile-sauna-mobiba-mb-103-m3-firmentarnung",
       "stored_price": 965,
-      "outcome": "confirmed",
-      "page_prices": [
-        965
-      ]
+      "outcome": "unreachable",
+      "detail": "TypeError"
     },
     {
       "product_id": "mobiba-mb-15-wabetarnung",
       "merchant": "Mobiba Deutschland",
       "url": "https://mobibadeutschland.de/saunazelt-mobiba-mb-15",
       "stored_price": 780,
-      "outcome": "confirmed",
-      "page_prices": [
-        780
-      ]
+      "outcome": "unreachable",
+      "detail": "TypeError"
     },
     {
       "product_id": "weka-valida-3-gtf-400v",
@@ -3615,9 +3607,9 @@
       "stored_price": 3676.78,
       "outcome": "ambiguous-variants",
       "page_prices": [
-        4238,
-        4449.95,
-        4523
+        4008.95,
+        4324,
+        4449.95
       ]
     },
     {
@@ -3685,7 +3677,7 @@
       "merchant": "Morzh Deutschland",
       "url": "https://morzh.de/produkt/morz-cube-double/",
       "stored_price": 1850,
-      "outcome": "unavailable",
+      "outcome": "confirmed",
       "page_prices": [
         1850
       ]
@@ -3863,40 +3855,32 @@
       "merchant": "Mobiba Deutschland",
       "url": "https://mobibadeutschland.de/set-saunazeltpro-panorama-210-mit-ofen-hitzewerk-1.5-gt",
       "stored_price": 1500,
-      "outcome": "implausible-change",
-      "page_prices": [
-        33
-      ]
+      "outcome": "unreachable",
+      "detail": "TypeError"
     },
     {
       "product_id": "mobiba-rb-200-k5-sp-zhiga-2",
       "merchant": "Mobiba Deutschland",
       "url": "https://mobibadeutschland.de/zeltsauna-rucksacksauna-rb-200-k5-sp-ofen-zhiga-2",
       "stored_price": 935,
-      "outcome": "confirmed",
-      "page_prices": [
-        935
-      ]
+      "outcome": "unreachable",
+      "detail": "TypeError"
     },
     {
       "product_id": "mobiba-mb-18-22",
       "merchant": "Mobiba Deutschland",
       "url": "https://mobibadeutschland.de/saunazelt-mobiba-mb-18-22",
       "stored_price": 779,
-      "outcome": "confirmed",
-      "page_prices": [
-        779
-      ]
+      "outcome": "unreachable",
+      "detail": "TypeError"
     },
     {
       "product_id": "mobiba-rb-200-k5-sp-zhiga-3",
       "merchant": "Mobiba Deutschland",
       "url": "https://mobibadeutschland.de/zeltsauna-rucksacksauna-rb-200-k5-sp-ofen-zhiga-3",
       "stored_price": 880,
-      "outcome": "confirmed",
-      "page_prices": [
-        880
-      ]
+      "outcome": "unreachable",
+      "detail": "TypeError"
     },
     {
       "product_id": "dewello-melville-130",
@@ -3953,7 +3937,7 @@
       "merchant": "TroniTechnik",
       "url": "https://www.tronitechnik.de/dewello-infrarotkabine-dualtherm-hemlock-zeder-toronto-160x110cm/a-396",
       "stored_price": 2499,
-      "outcome": "confirmed",
+      "outcome": "unavailable",
       "page_prices": [
         2499
       ]
@@ -3973,7 +3957,7 @@
       "merchant": "Morzh Deutschland",
       "url": "https://morzh.de/produkt/cube-double-bundel/",
       "stored_price": 2259,
-      "outcome": "unavailable",
+      "outcome": "updated",
       "page_prices": [
         2421
       ]
