@@ -71,22 +71,23 @@ function median(values: number[]) {
 
 export function getPriceSnapshot() {
   const groups = [
-    { id: "all", label: "Alle Modelle", products },
+    { id: "all", label: "Alle Arten", products },
     { id: "indoor", label: "Innensauna", products: products.filter((product) => product.category === "indoor") },
     { id: "outdoor", label: "Gartensauna", products: products.filter((product) => product.category === "outdoor") },
     { id: "infrared", label: "Infrarotkabine", products: products.filter((product) => product.category === "infrared") },
   ];
 
+  // Like the tables below: one price per model, its cheapest current offer.
   return groups.flatMap((group) => {
-    const prices = group.products.flatMap((product) => getEligibleOffers(product).map((offer) => offer.price));
+    const prices = group.products.map(cheapestPrice).filter((price): price is number => price !== null);
     if (prices.length === 0) return [];
     return [{
       id: group.id,
       label: group.label,
       count: prices.length,
       minimum: Math.min(...prices),
-      median: median(prices),
       maximum: Math.max(...prices),
+      ...quartiles(prices),
     }];
   });
 }

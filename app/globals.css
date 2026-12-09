@@ -2143,3 +2143,21 @@ html[data-consent-set] .cookie-consent { display: none; }
 .quick-answer > div p + p { margin-top: 10px; }
 .footprint-data h2 { margin: 0 0 18px; font-size: clamp(36px, 3.2vw, 48px); line-height: 1.04; }
 .footprint-data > div:first-child > p:not(.eyebrow) { max-width: 760px; color: var(--ink-soft); font-size: 16px; line-height: 1.65; }
+
+/* Price ranges in the cost guide (SVG, shared 0 to 10.000 € scale) */
+.price-range { display: block; width: 100%; height: auto; margin: 14px 0 10px; overflow: visible; }
+.price-range-track { stroke: var(--line); stroke-width: 2; }
+.price-range-whisker { stroke: var(--ink-soft); stroke-width: 2; }
+.price-range-box { fill: var(--clay-light); stroke: var(--clay-dark); stroke-width: 1; }
+.price-range-median { stroke: var(--ink); stroke-width: 3; }
+.price-range-more { fill: none; stroke: var(--ink-soft); stroke-width: 2; }
+.price-range-tick { fill: var(--ink-soft); font-size: 9px; }
+.price-range-cell { min-width: 220px; }
+.price-range-cell .price-range { margin: 0 0 4px; max-width: 260px; }
+.price-range-cell span { color: var(--ink-soft); font-size: 13px; }
+.price-range-legend { margin: 16px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; color: var(--ink-soft); font-size: 13px; }
+.price-range-key { display: inline-block; width: 18px; height: 10px; margin-left: 8px; }
+.price-range-key:first-child { margin-left: 0; }
+.price-range-key-box { background: var(--clay-light); border: 1px solid var(--clay-dark); border-radius: 2px; }
+.price-range-key-median { width: 3px; height: 14px; background: var(--ink); }
+.price-range-key-whisker { height: 2px; background: var(--ink-soft); }
