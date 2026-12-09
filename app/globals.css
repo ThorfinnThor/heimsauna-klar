@@ -2168,3 +2168,18 @@ html[data-consent-set] .cookie-consent { display: none; }
 .planning-section-body { display: grid; gap: 16px; align-content: start; }
 .planning-section-body > ul { grid-column: auto; margin: 4px 0 0; }
 .planning-section-body > .planning-section-links { margin-top: 4px; }
+
+/* Hub card grids: no half-empty last row. Guide groups hold two to four guides, so each
+   group is one row of equal cards; comparison groups vary, so a lone last card takes the
+   whole row. */
+.planning-hub-grid { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+.collection-index-grid > a:last-child:nth-child(odd) { grid-column: 1 / -1; min-height: 0; }
+@media (max-width: 1050px) {
+  .planning-hub-grid { grid-template-columns: repeat(2, 1fr); grid-auto-flow: row; }
+  .planning-hub-grid > a:last-child:nth-child(odd) { grid-column: 1 / -1; min-height: 0; }
+}
+@media (max-width: 650px) {
+  .planning-hub-grid { grid-template-columns: 1fr; }
+  .planning-hub-grid > a:last-child:nth-child(odd) { grid-column: auto; }
+}
+.us-editorial-index-grid > a:last-child:nth-child(odd) { grid-column: 1 / -1; min-height: 0; }
