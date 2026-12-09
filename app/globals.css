@@ -2161,3 +2161,10 @@ html[data-consent-set] .cookie-consent { display: none; }
 .price-range-key-box { background: var(--clay-light); border: 1px solid var(--clay-dark); border-radius: 2px; }
 .price-range-key-median { width: 3px; height: 14px; background: var(--ink); }
 .price-range-key-whisker { height: 2px; background: var(--ink-soft); }
+
+/* Guide text sections: heading left, everything else (text, list, links) in one column
+   on the right, so a short text next to a long list leaves no empty quarter. */
+.planning-section-staggered { padding-block: 48px; }
+.planning-section-body { display: grid; gap: 16px; align-content: start; }
+.planning-section-body > ul { grid-column: auto; margin: 4px 0 0; }
+.planning-section-body > .planning-section-links { margin-top: 4px; }
