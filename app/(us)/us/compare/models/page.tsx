@@ -26,10 +26,15 @@ export default function UsDirectComparisonPage() {
   const options = isResearchPreview ? allOptions.slice(0, 24) : allOptions;
 
   return (
-    <div className="wrap page">
-      <h1>Compare saunas side by side</h1>
-      <p className="text">Pick a few models and see size, seats, power and wood in one table.</p>
-      <UsDirectComparison options={options} />
-    </div>
+    <>
+      <section className="page-hero page-shell us-direct-comparison-hero">
+        <p className="eyebrow">Side by side</p>
+        <h1>Compare saunas side by side</h1>
+        <p>Pick a few models and see size, seats, power and wood in one table.</p>
+      </section>
+      <section className="page-shell us-direct-comparison-section">
+        <UsDirectComparison options={options} />
+      </section>
+    </>
   );
 }

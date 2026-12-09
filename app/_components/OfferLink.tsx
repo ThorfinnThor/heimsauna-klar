@@ -15,7 +15,7 @@ export function OfferLink({ product, offer, placement, children }: {
   return (
     <>
       <a
-        className="btn"
+        className="offer-button"
         href={link.href}
         rel={link.affiliate ? "sponsored nofollow noreferrer" : "nofollow noreferrer"}
         target="_blank"

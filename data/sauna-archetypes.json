@@ -1,9 +1,9 @@
 [
   {
     "id": "indoor-230v",
-    "label": "Klassisch & kompakt",
-    "title": "Kompakte Innensauna",
-    "summary": "Die naheliegende Richtung für kleine Innenräume. Je nach Kabine und Ofen kommen 230 V oder ein fachgerecht geplanter 400-V-Anschluss infrage.",
+    "label": "Für drinnen",
+    "title": "Kleine Innensauna",
+    "summary": "Passt in Keller, Bad oder Abstellraum. Kleine Kabinen laufen mit einem 3,6-kW-Ofen an 230 Volt, größere brauchen 400 Volt.",
     "space": "ab ca. 1,5 m²",
     "power": "230 V oder 400 V",
     "idealFor": "Wohnung, Bad, Keller",
@@ -12,9 +12,9 @@
   },
   {
     "id": "infrared-compact",
-    "label": "Platzsparend",
-    "title": "Kompakte Infrarotkabine",
-    "summary": "Oft die einfachere Option bei knapper Fläche und kleinerem Budget, mit einem anderen Wärmegefühl als eine klassische Sauna.",
+    "label": "Wenig Platz",
+    "title": "Infrarotkabine",
+    "summary": "Die einfachste Lösung, wenn wenig Platz da ist. Meist reicht die Steckdose, dafür wird es milder als in einer finnischen Sauna.",
     "space": "ab ca. 1,0 m²",
     "power": "meist 230 V",
     "idealFor": "1 Person, wenig Platz",
@@ -25,7 +25,7 @@
     "id": "outdoor-small",
     "label": "Für draußen",
     "title": "Kleine Gartensauna",
-    "summary": "Mehr Freiheit bei der Größe, dafür müssen Fundament, Wetterschutz, Genehmigung und Zuleitung gemeinsam geplant werden.",
+    "summary": "Mehr Platz und echte Saunaluft im Garten. Fundament, Stromleitung und vielleicht eine Genehmigung gehören dazu.",
     "space": "ab ca. 4 m²",
     "power": "230/400 V oder Holz",
     "idealFor": "kleiner Garten",
@@ -34,9 +34,9 @@
   },
   {
     "id": "portable",
-    "label": "Flexibel",
-    "title": "Mobile Sauna oder Saunazelt",
-    "summary": "Eine flexible Lösung ohne dauerhaften Einbau. Aufbau, Wärmespeicherung und Nutzungskomfort unterscheiden sich deutlich von Kabinen.",
+    "label": "Zum Mitnehmen",
+    "title": "Saunazelt",
+    "summary": "Mit Holzofen, ohne festen Aufbau. Schnell aufgestellt und günstig, hält die Wärme aber nicht so gut wie eine Kabine.",
     "space": "variabel",
     "power": "elektrisch oder Holz",
     "idealFor": "saisonal, mobil"

@@ -482,10 +482,11 @@ for (const [groupId, rows] of Object.entries(planningNavigation.footprint_links 
 for (const guide of planningGuides) {
   for (const block of guide.blocks) if (block.links !== undefined) assertContentLinks(block.links, `${guide.slug} "${block.heading}"`, { min: 1, max: 5 });
 }
-for (const slug of home.guide_slugs ?? []) {
-  if (!planningSlugs.has(slug)) throw new Error(`Home page references unknown planning guide ${slug}`);
+for (const key of ["intro", "types"]) assertTexts(home[key], `Home page ${key}`);
+for (const key of ["constraints", "principles"]) {
+  if (!Array.isArray(home[key]) || home[key].length === 0) throw new Error(`Home page needs ${key}`);
+  for (const item of home[key]) { assertText(item.title, `Home ${key} title`); assertText(item.copy, `Home ${key} copy`); }
 }
-for (const key of ["intro", "types", "sources"]) assertTexts(home[key], `Home page ${key}`);
 for (const collection of collections) {
   if (collection.indexable === false) continue;
   for (const relatedId of collection.related_ids) {

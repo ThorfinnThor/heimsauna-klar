@@ -65,12 +65,12 @@ function selectionLabels(state: UsFinderUrlState) {
   if (state.productType !== "any") labels.push(state.productType.replace("sauna-", "").replace("-", " "));
   if (state.heatType !== "any") labels.push(state.heatType);
   if (state.placement !== "any") labels.push(state.placement);
-  if (state.seatedPeople !== null) labels.push(`${state.seatedPeople}+ seats`);
+  if (state.seatedPeople !== null) labels.push(`${state.seatedPeople}+ seated`);
   if (state.widthInches !== null && state.depthInches !== null && state.heightInches !== null) {
-    labels.push(`${state.widthInches} × ${state.depthInches} × ${state.heightInches} in max`);
+    labels.push(`${state.widthInches} × ${state.depthInches} × ${state.heightInches} in maximum`);
   }
   if (state.power !== "any") labels.push(state.power === "wood-fired" ? "wood-fired" : `${state.power.replace("-", " + ")} V available`);
-  if (state.maximumCircuitAmps !== null) labels.push(`${state.maximumCircuitAmps} A circuit at most`);
+  if (state.maximumCircuitAmps !== null) labels.push(`${state.maximumCircuitAmps} A maximum circuit`);
   if (state.connection !== "any") labels.push(state.connection);
   if (state.budgetDollars !== null) {
     labels.push(`${state.budgetStrength === "hard" ? "maximum" : "preferred"} $${state.budgetDollars.toLocaleString("en-US")} · ${state.budgetScope.replaceAll("-", " ")}`);
@@ -95,21 +95,49 @@ function FinderResultCard({
     ...result.unmetPreferences.map((code) => usFinderReasonLabel(code, "mismatch")),
   ];
   return (
-    <li>
+    <article className="us-finder-result-card">
       <div>
-        <h3><Link href={`/us/saunas/${product.slug}/`}>{product.brand_name} {product.model}</Link></h3>
-        <p>{[seated === null ? null : `${seated} seats`, dimensionsLabel(configuration), electricalLabel(configuration)].filter(Boolean).join(" · ")}</p>
-        {reviewReasons.map((reason) => <p key={reason}>{reason}</p>)}
-        {exclusionReasons.map((reason) => <p className="note" key={reason}>{reason}</p>)}
-        {preferenceNotes.map((reason) => <p key={reason}>{reason}</p>)}
+        <p className="eyebrow">{product.brand_name}</p>
+        <h3>{product.model}</h3>
       </div>
-      {result.comparablePriceAmountMinor !== undefined ? <div className="buy"><strong>{new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(result.comparablePriceAmountMinor / 100)}</strong></div> : null}
-    </li>
+      <dl>
+        <div><dt>Seats</dt><dd>{seated === null ? "–" : `${seated} seated`}</dd></div>
+        <div><dt>Outside (W × D × H)</dt><dd>{dimensionsLabel(configuration)}</dd></div>
+        <div><dt>Voltage</dt><dd>{electricalLabel(configuration)}</dd></div>
+        {result.comparablePriceAmountMinor !== undefined ? (
+          <div><dt>Comparable price</dt><dd>{new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(result.comparablePriceAmountMinor / 100)}</dd></div>
+        ) : null}
+      </dl>
+      {reviewReasons.length > 0 ? (
+        <div className="us-finder-reasons us-finder-reasons-open">
+          <strong>Check before deciding</strong>
+          <ul>{reviewReasons.map((reason) => <li key={reason}>{reason}</li>)}</ul>
+        </div>
+      ) : null}
+      {exclusionReasons.length > 0 ? (
+        <div className="us-finder-reasons">
+          <strong>Why it does not match</strong>
+          <ul>{exclusionReasons.map((reason) => <li key={reason}>{reason}</li>)}</ul>
+        </div>
+      ) : null}
+      {preferenceNotes.length > 0 ? (
+        <div className="us-finder-reasons us-finder-reasons-preference">
+          <strong>Preference not confirmed</strong>
+          <ul>{preferenceNotes.map((reason) => <li key={reason}>{reason}</li>)}</ul>
+        </div>
+      ) : null}
+      <Link href={`/us/saunas/${product.slug}/`}>View details <span aria-hidden="true">↗</span></Link>
+    </article>
   );
 }
 
-function ResultGroup({ id, title, description, results, products, configurations }: {
-  id: string;
+function ResultGroup({
+  title,
+  description,
+  results,
+  products,
+  configurations,
+}: {
   title: string;
   description: string;
   results: UsFinderMatchResult[];
@@ -118,10 +146,13 @@ function ResultGroup({ id, title, description, results, products, configurations
 }) {
   if (results.length === 0) return null;
   return (
-    <section aria-labelledby={`finder-${id}`}>
-      <h2 id={`finder-${id}`}>{title} ({results.length})</h2>
-      <p className="text">{description}</p>
-      <ul className="plist us-results">
+    <section className="us-finder-result-group" aria-labelledby={`finder-${results[0].status}`}>
+      <header>
+        <p className="eyebrow">{results.length} {results.length === 1 ? "sauna" : "saunas"}</p>
+        <h2 id={`finder-${results[0].status}`}>{title}</h2>
+        <p>{description}</p>
+      </header>
+      <div className="us-finder-result-grid">
         {results.map((result) => {
           const product = products.get(result.productId);
           const configuration = configurations.get(result.configurationId);
@@ -129,7 +160,7 @@ function ResultGroup({ id, title, description, results, products, configurations
             <FinderResultCard configuration={configuration} product={product} result={result} key={result.configurationId} />
           ) : null;
         })}
-      </ul>
+      </div>
     </section>
   );
 }
@@ -188,82 +219,134 @@ export function UsSaunaFinder({
     window.dispatchEvent(new Event(finderChangeEvent));
   }
 
-  if (products.length === 0) return <p aria-live="polite">There are no saunas to search yet.</p>;
+  if (products.length === 0) {
+    return (
+      <section className="us-catalog-empty" aria-live="polite">
+        <h2>The US finder is not public yet.</h2>
+        <p></p>
+      </section>
+    );
+  }
 
   return (
     <>
-      <form className="finder us-finder" key={locationSearch} onSubmit={submit}>
+      <form className="us-finder-form" key={locationSearch} onSubmit={submit}>
+        <div className="us-finder-form-intro">
+          <p className="eyebrow">Your limits</p>
+          <h2>What do you have room and power for?</h2>
+          <p>Leave anything blank that doesn’t matter to you.</p>
+        </div>
+
         <fieldset>
-          <legend>The sauna</legend>
-          <div className="fields">
-            <label>Type<select name="type" defaultValue={state.productType}>
-              <option value="any">Any</option><option value="sauna-cabin">Cabin</option><option value="sauna-kit">Kit</option><option value="sauna-tent">Tent</option>
+          <legend><span>01</span> Product and heat</legend>
+          <div className="us-finder-fields us-finder-fields-two">
+            <label><span>Product type</span><select name="type" defaultValue={state.productType}>
+              <option value="any">Any cabin, kit or tent</option><option value="sauna-cabin">Sauna cabin</option><option value="sauna-kit">Sauna kit</option><option value="sauna-tent">Sauna tent</option>
             </select></label>
-            <label>Heat<select name="heat" defaultValue={state.heatType}>
-              <option value="any">Any</option><option value="traditional">Traditional</option><option value="infrared">Infrared</option><option value="hybrid">Both</option>
+            <label><span>Heat type</span><select name="heat" defaultValue={state.heatType}>
+              <option value="any">Any</option><option value="traditional">Traditional</option><option value="infrared">Infrared</option><option value="hybrid">Hybrid</option>
             </select></label>
-            <label>Indoor or outdoor<select name="placement" defaultValue={state.placement}>
-              <option value="any">Either</option><option value="indoor">Indoor</option><option value="outdoor">Outdoor</option>
-            </select></label>
-            <label>Seats, at least<input name="people" type="number" inputMode="numeric" min="1" max="8" step="1" defaultValue={state.seatedPeople ?? ""} /></label>
           </div>
         </fieldset>
 
         <fieldset>
-          <legend>Your space, in inches</legend>
-          <div className="fields">
-            <label>Width<input name="width" type="number" inputMode="decimal" min="24" max="240" step="0.1" defaultValue={state.widthInches ?? ""} /></label>
-            <label>Depth<input name="depth" type="number" inputMode="decimal" min="24" max="240" step="0.1" defaultValue={state.depthInches ?? ""} /></label>
-            <label>Height<input name="height" type="number" inputMode="decimal" min="48" max="180" step="0.1" defaultValue={state.heightInches ?? ""} /></label>
+          <legend><span>02</span> Placement and capacity</legend>
+          <div className="us-finder-fields us-finder-fields-two">
+            <label><span>Placement</span><select name="placement" defaultValue={state.placement}>
+              <option value="any">Indoor or outdoor</option><option value="indoor">Indoor</option><option value="outdoor">Outdoor</option>
+            </select></label>
+            <label><span>Minimum seated capacity</span><input name="people" type="number" inputMode="numeric" min="1" max="8" step="1" defaultValue={state.seatedPeople ?? ""} placeholder="For example, 2" /></label>
           </div>
-          <label className="check"><input name="rotate" type="checkbox" value="1" defaultChecked={state.allowRotation} /><span>The sauna can be turned sideways</span></label>
-          <p className="hint">Fill in all three or leave them blank.</p>
         </fieldset>
 
         <fieldset>
-          <legend>Power</legend>
-          <div className="fields">
-            <label>Supply<select name="power" defaultValue={state.power}>
-              <option value="any">Any</option><option value="120">120 V</option><option value="240">240 V</option><option value="120-240">120 V or 240 V</option><option value="wood-fired">Wood-fired</option>
-            </select></label>
-            <label>Circuit up to, amps<input name="circuit" type="number" inputMode="numeric" min="10" max="100" step="1" defaultValue={state.maximumCircuitAmps ?? ""} /></label>
-            <label>Connection<select name="connection" defaultValue={state.connection}>
-              <option value="any">Any</option><option value="plug-in">Plug-in</option><option value="hardwired">Hardwired</option>
-            </select></label>
+          <legend><span>03</span> Maximum available space</legend>
+          <p className="us-finder-field-note">Use finished room dimensions in inches. All three measurements are required when space is included.</p>
+          <div className="us-finder-fields us-finder-fields-three">
+            <label><span>Width, in</span><input name="width" type="number" inputMode="decimal" min="24" max="240" step="0.1" defaultValue={state.widthInches ?? ""} /></label>
+            <label><span>Depth, in</span><input name="depth" type="number" inputMode="decimal" min="24" max="240" step="0.1" defaultValue={state.depthInches ?? ""} /></label>
+            <label><span>Height, in</span><input name="height" type="number" inputMode="decimal" min="48" max="180" step="0.1" defaultValue={state.heightInches ?? ""} /></label>
           </div>
-          <p className="hint">Have an electrician confirm the circuit before you order.</p>
+          <label className="us-finder-checkbox"><input name="rotate" type="checkbox" value="1" defaultChecked={state.allowRotation} /><span>Allow width and depth to be rotated</span></label>
         </fieldset>
 
         <fieldset>
-          <legend>Budget</legend>
-          <div className="fields">
-            <label>Dollars<input name="budget" type="number" inputMode="numeric" min="100" max="100000" step="1" defaultValue={state.budgetDollars ?? ""} /></label>
-            <label>Should cover<select name="scope" defaultValue={state.budgetScope}>
-              <option value="configured-sauna-package">Sauna with heater</option><option value="sauna-kit">Sauna kit</option>
+          <legend><span>04</span> Available power</legend>
+          <div className="us-finder-fields us-finder-fields-three">
+            <label><span>Energy or voltage</span><select name="power" defaultValue={state.power}>
+              <option value="any">Not a filter</option><option value="120">120 V</option><option value="240">240 V</option><option value="120-240">Both 120 V and 240 V</option><option value="wood-fired">Wood-fired</option>
             </select></label>
-            <label>This is<select name="budgetMode" defaultValue={state.budgetStrength}>
-              <option value="hard">my limit</option><option value="preference">a rough idea</option>
+            <label><span>Maximum required circuit, A</span><input name="circuit" type="number" inputMode="numeric" min="10" max="100" step="1" defaultValue={state.maximumCircuitAmps ?? ""} placeholder="Optional" /></label>
+            <label><span>Connection</span><select name="connection" defaultValue={state.connection}>
+              <option value="any">Not specified</option><option value="plug-in">Plug-in</option><option value="hardwired">Hardwired</option>
             </select></label>
           </div>
+          <p className="us-finder-field-note">Circuit and connection are applied only with an electric voltage. A voltage match is not electrical approval. Confirm the product manual, circuit, receptacle and local requirements with a qualified professional.</p>
         </fieldset>
 
-        <div className="actions">
-          <button className="btn" type="submit">Show saunas</button>
-          {state.submitted ? <button className="linklike" type="button" onClick={reset}>Start over</button> : null}
+        <fieldset>
+          <legend><span>05</span> Budget</legend>
+          <div className="us-finder-fields us-finder-fields-three">
+            <label><span>Budget, USD</span><input name="budget" type="number" inputMode="numeric" min="100" max="100000" step="1" defaultValue={state.budgetDollars ?? ""} placeholder="Optional" /></label>
+            <label><span>Price must cover</span><select name="scope" defaultValue={state.budgetScope}>
+              <option value="configured-sauna-package">Configured sauna package</option><option value="sauna-kit">Sauna kit</option>
+            </select></label>
+            <label><span>Budget role</span><select name="budgetMode" defaultValue={state.budgetStrength}>
+              <option value="hard">Hard maximum</option><option value="preference">Sorting preference</option>
+            </select></label>
+          </div>
+          <p className="us-finder-field-note">Price scope and budget role are applied only when a dollar amount is entered.</p>
+        </fieldset>
+
+        <div className="us-finder-submit">
+          <button className="button button-primary" type="submit">Show saunas</button>
+          {state.submitted ? <button className="us-finder-reset" type="button" onClick={reset}>Clear this search</button> : null}
         </div>
       </form>
 
       {state.submitted ? (
-        <section id="finder-results" aria-live="polite">
-          <h2>{known.length} {known.length === 1 ? "sauna fits" : "saunas fit"}, {review.length} might</h2>
-          <ul className="chips" aria-label="Your limits">{selectionLabels(state).map((label) => <li key={label}>{label}</li>)}</ul>
-          {known.length === 0 ? <p>Nothing clearly fits everything you entered. Some models below might, but the manufacturer leaves something out.</p> : null}
-          <ResultGroup id="known" title="Fits" description="Everything you asked for is covered by the manufacturer's specs." results={known} products={productById} configurations={configurationById} />
-          <ResultGroup id="review" title="Might fit" description="Nothing speaks against these, but at least one spec is missing. Ask the seller." results={review} products={productById} configurations={configurationById} />
+        <section className="us-finder-results" id="finder-results" aria-live="polite">
+          <header className="us-finder-results-summary">
+            <div>
+              <p className="eyebrow">Results</p>
+              <h2>{known.length} known {known.length === 1 ? "match" : "matches"}, {review.length} to verify</h2>
+              <p></p>
+            </div>
+            <div className="us-finder-selection" aria-label="Submitted criteria">
+              {selectionLabels(state).map((label) => <span key={label}>{label}</span>)}
+            </div>
+          </header>
+          {known.length === 0 ? (
+            <div className="us-finder-zero-known">
+              <strong>Nothing clearly fits everything you entered.</strong>
+              <p>Some models below might, but the manufacturer leaves something out.</p>
+            </div>
+          ) : null}
+          <ResultGroup
+            title="Fits"
+            description="Everything you asked for is covered by the manufacturer’s specs."
+            results={known}
+            products={productById}
+            configurations={configurationById}
+          />
+          <ResultGroup
+            title="Might fit"
+            description="Nothing speaks against these, but at least one spec is missing. Ask the seller."
+            results={review}
+            products={productById}
+            configurations={configurationById}
+          />
           {excluded.length > 0 ? (
-            <details className="more">
-              <summary>Show {excluded.length} that don&apos;t fit, and why</summary>
-              <ResultGroup id="excluded" title="Doesn't fit" description="Each one shows what rules it out." results={excluded} products={productById} configurations={configurationById} />
+            <details className="us-finder-excluded">
+              <summary>{excluded.length} that don’t fit, and why</summary>
+              <p>Each one shows what rules it out.</p>
+              <div className="us-finder-result-grid">
+                {excluded.map((result) => {
+                  const product = productById.get(result.productId);
+                  const configuration = configurationById.get(result.configurationId);
+                  return product && configuration ? <FinderResultCard configuration={configuration} product={product} result={result} key={result.configurationId} /> : null;
+                })}
+              </div>
             </details>
           ) : null}
         </section>

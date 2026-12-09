@@ -52,21 +52,18 @@ function measurement(value: UsMeasurement) {
 }
 
 function dimensions(value: UsDimensions) {
-  return `${measurement(value.width)} × ${measurement(value.depth)} × ${measurement(value.height)}`.replace(/ in(?= ×)/g, "");
+  return `${measurement(value.width)} × ${measurement(value.depth)} × ${measurement(value.height)}`;
 }
 
 function offerPrice(amountMinor: number) {
   return new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(amountMinor / 100);
 }
 
-// Only facts the manufacturer states become table rows.
-function factRow<T>(label: string, fact: UsFact<T>, format: (value: T) => string = String) {
-  if (fact.status === "documented") return [{ label, value: format(fact.value) }];
-  if (fact.status === "conflict") return [{ label, value: "The manufacturer gives two different values." }];
-  return [];
+function FactValue<T>({ fact, format = String }: { fact: UsFact<T>; format?: (value: T) => string }) {
+  if (fact.status === "documented") return <span>{format(fact.value)}</span>;
+  if (fact.status === "conflict") return <span className="us-fact-open">Sources disagree <small>{fact.note}</small></span>;
+  return <span className="us-fact-open">Not stated <small>{fact.reason}</small></span>;
 }
-
-const capitalize = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 
 export default async function UsSaunaProductPage({ params }: Props) {
   const { slug } = await params;
@@ -86,83 +83,147 @@ export default async function UsSaunaProductPage({ params }: Props) {
   const placement = product.placements.status === "documented" ? product.placements.value.join(" and ") : null;
   const capacity = configuration.capacity.seated.status === "documented" ? configuration.capacity.seated.value : null;
 
-  const rows = [
-    ...factRow("Seats", configuration.capacity.seated),
-    ...factRow("Outside (W × D × H)", configuration.dimensions.exterior, dimensions),
-    ...factRow("Inside (W × D × H)", configuration.dimensions.interior, dimensions),
-    ...factRow("Wood and materials", configuration.materials, (value) => value.join(", ")),
-    ...factRow("Weight", configuration.net_weight, (value) => `${value.value} ${value.unit}`),
-    ...factRow("Clearances", configuration.dimensions.minimum_clearances, (value) => Object.entries(value).map(([side, size]) => `${side} ${measurement(size)}`).join(", ")),
-    ...factRow("Shipping size", configuration.dimensions.shipping, dimensions),
-    ...factRow("Model number", configuration.manufacturer_sku),
-  ];
-  const power = configuration.electrical_supply_options.map((option) => option.requirements.flatMap((requirement) => [
-    ...factRow("Voltage", requirement.voltage_v, (value) => `${value} V`),
-    ...factRow("Power", requirement.rated_power_w, (value) => `${value.toLocaleString("en-US")} W`),
-    ...factRow("Circuit", requirement.required_circuit_a, (value) => `${value} A`),
-    ...factRow("Dedicated circuit", requirement.dedicated_circuit, (value) => value ? "required" : "not required"),
-    ...factRow("Connection", requirement.connection),
-    ...factRow("Plug", requirement.plug_type),
-  ])).filter((option) => option.length > 0);
-
   return (
-    <article className="wrap page">
-      {!isResearchPreview ? (
-        <>
-          <StructuredData data={usProductJsonLd(product, configuration)} />
-          <StructuredData data={usBreadcrumbJsonLd([
-            { name: "US home", path: "/us/" },
-            { name: "Saunas", path: "/us/saunas/" },
-            { name: `${product.brand_name} ${product.model}`, path: `/us/saunas/${product.slug}/` },
-          ])} />
-        </>
-      ) : null}
-      <nav className="breadcrumbs" aria-label="Breadcrumb"><Link href="/us/">Home</Link><span>›</span><Link href="/us/saunas/">Saunas</Link><span>›</span><span>{product.brand_name} {product.model}</span></nav>
-      <h1>{product.brand_name} {product.model}</h1>
-      <div className="product-top">
-        <div>
-          <p className="lead">{editorial?.summary ?? `${product.form.status === "documented" ? capitalize(product.form.value) : "Sauna"}${placement ? ` for ${placement} use` : ""}${capacity ? `, seats ${capacity}` : ""}.`}</p>
-          {editorial?.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-        </div>
-        <div className="offer-box">
-          <h2>Where to buy</h2>
-          {offerPresentations.length === 0 ? <p>We don&apos;t have a shop link for this one. Try the manufacturer&apos;s page under Sources.</p> : null}
-          {offerPresentations.map(({ offer, merchant, link, priceVisible, statusLabel }) => (
-            <div className="offer" key={offer.id}>
-              <div className="offer-head"><span>{merchant?.name ?? "Shop"}</span>{priceVisible && offer.price ? <b>{offer.offer_type === "from-price" ? "from " : ""}{offerPrice(offer.price.amount_minor)}</b> : null}</div>
-              {priceVisible && offer.price ? null : <p>{statusLabel}</p>}
-              {link ? <a className="btn" href={link.href} rel={link.rel} target={link.target}>See it at {merchant?.name ?? "the shop"}</a> : null}
-              {link ? <small>Affiliate link</small> : null}
+    <article className="page-shell us-product-page">
+        {!isResearchPreview ? (
+          <>
+            <StructuredData data={usProductJsonLd(product, configuration)} />
+            <StructuredData data={usBreadcrumbJsonLd([
+              { name: "Home", path: "/us/" },
+              { name: "Saunas", path: "/us/saunas/" },
+              { name: `${product.brand_name} ${product.model}`, path: `/us/saunas/${product.slug}/` },
+            ])} />
+          </>
+        ) : null}
+        <nav className="us-breadcrumbs" aria-label="Breadcrumb">
+          <Link href="/us/">Home</Link><span>/</span><Link href="/us/saunas/">Saunas</Link><span>/</span><span>{product.model}</span>
+        </nav>
+        <header className="us-product-hero">
+          <div>
+            <p className="eyebrow">{product.brand_name}</p>
+            <h1>{product.model}</h1>
+            <p>{editorial?.summary ?? (
+              <>This product record describes {product.form.status === "documented" ? product.form.value.toLowerCase() : "a sauna configuration"}
+                {placement ? ` for ${placement} use` : ""}{capacity ? `, seats ${capacity}` : ""}.
+                </>
+            )}</p>
+          </div>
+          <aside>
+            {offerPresentations.length > 0 ? (
+              <>
+                <p>{offerPresentations.length === 1 ? "Where to buy" : `${offerPresentations.length} shops`}</p>
+                <div className="us-affiliate-offers">
+                  {offerPresentations.map(({ offer, merchant, link, priceVisible, statusLabel }) => (
+                    <div key={offer.id}>
+                      <strong>{merchant?.name ?? "Shop"}</strong>
+                      {priceVisible && offer.price ? <span>{offer.offer_type === "from-price" ? "From " : ""}{offerPrice(offer.price.amount_minor)}</span> : <span>{statusLabel}</span>}
+                      {link ? <a href={link.href} rel={link.rel} target={link.target}>See it at {merchant?.name ?? "the shop"} <span aria-hidden="true">↗</span></a> : null}
+                      {link ? <small>Affiliate link</small> : null}
+                    </div>
+                  ))}
+                </div>
+              </>
+            ) : (
+              <>
+                <p>Where to buy</p>
+                <strong>No shop link yet</strong>
+                <span>Try the manufacturer’s page under Sources.</span>
+              </>
+            )}
+          </aside>
+        </header>
+
+        {editorial ? (
+          <section className="us-product-editorial" aria-labelledby="editorial-title">
+            <header>
+              <p className="eyebrow">{editorial.eyebrow}</p>
+              <h2 id="editorial-title">{editorial.heading}</h2>
+              {editorial.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+            </header>
+            <div className="us-product-editorial-grid">
+              <div>
+                <p className="eyebrow">Worth knowing</p>
+                <ul>
+                  {editorial.decision_points.map((point) => <li key={point}>{point}</li>)}
+                </ul>
+              </div>
+              <aside>
+                <p className="eyebrow">What we couldn’t find out</p>
+                {editorial.limitations.map((limitation) => <p key={limitation}>{limitation}</p>)}
+              </aside>
             </div>
-          ))}
-        </div>
-      </div>
+          </section>
+        ) : null}
 
-      <h2>Specs</h2>
-      <div className="table-wrap"><table className="facts"><tbody>{rows.map((row) => <tr key={row.label}><th scope="row">{row.label}</th><td>{row.value}</td></tr>)}</tbody></table></div>
+        <section className="us-product-section us-product-overview" aria-labelledby="configuration-title">
+          <div>
+            <p className="eyebrow">Specs</p>
+            <h2 id="configuration-title">{configuration.label}</h2>
+          </div>
+          <dl className="us-product-facts">
+            <div><dt>Model number</dt><dd><FactValue fact={configuration.manufacturer_sku} /></dd></div>
+            <div><dt>Seats</dt><dd><FactValue fact={configuration.capacity.seated} format={(value) => `${value} ${value === 1 ? "person" : "people"}`} /></dd></div>
+            <div><dt>Outside (W × D × H)</dt><dd><FactValue fact={configuration.dimensions.exterior} format={dimensions} /></dd></div>
+            <div><dt>Inside (W × D × H)</dt><dd><FactValue fact={configuration.dimensions.interior} format={dimensions} /></dd></div>
+            <div><dt>Weight</dt><dd><FactValue fact={configuration.net_weight} format={(value) => `${value.value} ${value.unit}`} /></dd></div>
+            <div><dt>Wood and materials</dt><dd><FactValue fact={configuration.materials} format={(value) => value.join(", ")} /></dd></div>
+            <div><dt>Clearances</dt><dd><FactValue fact={configuration.dimensions.minimum_clearances} format={(value) => Object.entries(value).map(([side, size]) => `${side}: ${measurement(size)}`).join(", ")} /></dd></div>
+            <div><dt>Shipping size</dt><dd><FactValue fact={configuration.dimensions.shipping} format={dimensions} /></dd></div>
+          </dl>
+        </section>
 
-      <h2>Power</h2>
-      {power.length === 0 ? <p className="text">The manufacturer doesn&apos;t publish electrical details for this model. Ask for them before you order.</p> : null}
-      {power.map((option, index) => (
-        <div className="table-wrap" key={index}><table className="facts">
-          {power.length > 1 ? <caption>Option {index + 1}</caption> : null}
-          <tbody>{option.map((row, rowIndex) => <tr key={`${row.label}-${rowIndex}`}><th scope="row">{row.label}</th><td>{row.value}</td></tr>)}</tbody>
-        </table></div>
-      ))}
-      <p className="text">Local rules differ, so have an electrician look at the manual before you commit.</p>
+        <section className="us-product-section" aria-labelledby="electrical-title">
+          <div>
+            <p className="eyebrow">Power</p>
+            <h2 id="electrical-title">Power and wiring</h2>
+            <p>Local rules differ, so have an electrician look at the manual before you commit.</p>
+          </div>
+          <div className="us-electrical-options">
+            {configuration.electrical_supply_options.length > 0 ? configuration.electrical_supply_options.map((option, optionIndex) => (
+              <section key={option.id}>
+                <h3>Supply option {optionIndex + 1}</h3>
+                {option.requirements.map((requirement, requirementIndex) => (
+                  <dl className="us-product-facts" key={`${option.id}-${requirementIndex}`}>
+                    <div><dt>Component</dt><dd>{requirement.component}</dd></div>
+                    <div><dt>Voltage</dt><dd><FactValue fact={requirement.voltage_v} format={(value) => `${value} V`} /></dd></div>
+                    <div><dt>Power</dt><dd><FactValue fact={requirement.rated_power_w} format={(value) => `${value} W`} /></dd></div>
+                    <div><dt>Circuit</dt><dd><FactValue fact={requirement.required_circuit_a} format={(value) => `${value} A`} /></dd></div>
+                    <div><dt>Connection</dt><dd><FactValue fact={requirement.connection} /></dd></div>
+                    <div><dt>Plug</dt><dd><FactValue fact={requirement.plug_type} /></dd></div>
+                    <div><dt>Dedicated circuit</dt><dd><FactValue fact={requirement.dedicated_circuit} format={(value) => value ? "Required" : "Not required"} /></dd></div>
+                  </dl>
+                ))}
+              </section>
+            )) : <p>The manufacturer doesn’t publish electrical details for this model. Ask for them before you order.</p>}
+          </div>
+        </section>
 
-      {editorial ? (
-        <div className="two">
-          <section><h2>Worth knowing</h2><ul>{editorial.decision_points.map((point) => <li key={point}>{point}</li>)}</ul></section>
-          {editorial.limitations.length > 0 ? <section><h2>What we couldn&apos;t find out</h2><ul>{editorial.limitations.map((limitation) => <li key={limitation}>{limitation}</li>)}</ul></section> : null}
-        </div>
-      ) : null}
+        <section className="us-product-section us-product-status" aria-labelledby="status-title">
+          <div>
+            <p className="eyebrow">Also worth knowing</p>
+            <h2 id="status-title">In the box, certificates, warranty</h2>
+          </div>
+          <div>
+            <p>{configuration.components.length > 0 ? "What’s included is listed on the manufacturer page." : "We haven’t listed what’s in the box yet. Check the shop page."}</p>
+            <p>{configuration.certification_ids.length > 0 ? "Certifications are listed under Sources." : "We haven’t checked certifications for this model. That doesn’t mean it has none."}</p>
+            <p>{configuration.warranty_ids.length > 0 ? "The warranty is listed under Sources." : "We haven’t checked the warranty for this model."}</p>
+          </div>
+        </section>
 
-      <section className="text sources">
-        <h2>Sources</h2>
-        <p>We haven&apos;t tried this sauna ourselves. The specs come from:</p>
-        <ul>{sources.map((source) => <li key={source.id}><a href={source.url} target="_blank" rel="noopener noreferrer">{source.title}</a>, {source.publisher}</li>)}</ul>
-      </section>
+        <section className="us-product-section us-product-sources" aria-labelledby="sources-title">
+          <div>
+            <p className="eyebrow">Sources</p>
+            <h2 id="sources-title">Sources</h2>
+          </div>
+          <ul>
+            {sources.map((source) => (
+              <li key={source.id}>
+                <a href={source.url} target="_blank" rel="noopener noreferrer">{source.title} <span aria-hidden="true">↗</span></a>
+                <span>{source.publisher}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
     </article>
   );
 }

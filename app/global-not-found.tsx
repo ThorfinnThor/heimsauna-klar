@@ -21,19 +21,21 @@ export default function GlobalNotFound() {
         />
       </head>
       <body>
-        <main className="wrap page not-found-copy" data-market="DE">
+        <main className="not-found-page not-found-copy" data-market="DE">
+          <p className="eyebrow">404</p>
           <h1>Diese Seite gibt es nicht.</h1>
           <p>
             Vielleicht ist der Link alt oder die Adresse hat sich geändert.
           </p>
-          <Link className="btn" href="/de/">
+          <Link className="button button-primary" href="/de/">
             Zur Startseite
           </Link>
         </main>
-        <main className="wrap page not-found-copy" data-market="US">
+        <main className="not-found-page not-found-copy" data-market="US">
+          <p className="eyebrow">404</p>
           <h1>This page does not exist.</h1>
           <p>The address may have changed, or the link may no longer be current.</p>
-          <Link className="btn" href="/us/">
+          <Link className="button button-primary" href="/us/">
             Return to the US home page
           </Link>
         </main>

@@ -23,8 +23,9 @@ export function ProductRow({ product, note }: { product: Product; note?: string 
     <li>
       <FootprintIcon product={product} />
       <div>
-        <h3><Link href={`/de/produkte/${product.product_id}/`}>{product.brand} {product.model}</Link></h3>
-        <p>{product.sauna.type}, {factLine(product)}</p>
+        <p className="type-label">{product.brand} · {product.sauna.type}</p>
+        <h3><Link href={`/de/produkte/${product.product_id}/`}>{product.model}</Link></h3>
+        <p>{factLine(product)}</p>
         {note ? <p className="note">{note}</p> : null}
       </div>
       <div className="buy">
@@ -65,7 +66,8 @@ export function ProductPicks({ picks }: { picks: Array<{ label: string; product:
         return (
           <li key={product.product_id}>
             <p className="label">{label}</p>
-            <h3><Link href={`/de/produkte/${product.product_id}/`}>{product.brand} {product.model}</Link></h3>
+            <p>{product.brand}</p>
+            <h3><Link href={`/de/produkte/${product.product_id}/`}>{product.model}</Link></h3>
             <p>{dimensions(product)}</p>
             <p className="price">{listPrice(product) ?? "kein aktueller Preis"}</p>
             {offer ? <OfferLink product={product} offer={offer} placement="comparison">Preis bei {offer.merchant}</OfferLink> : null}
