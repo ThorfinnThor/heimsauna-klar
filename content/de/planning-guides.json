@@ -666,13 +666,18 @@
         "type": "text",
         "heading": "Boden",
         "paragraphs": [
-          "Viele Bäder haben ein leichtes Gefälle zum Abfluss. Eine Kabine will es eben. Achte darauf, dass kein Spritzwasser unter die Kabine läuft und du zum Putzen noch drankommst."
+          "Viele Bäder haben ein leichtes Gefälle zum Abfluss. Eine Kabine will es eben. Achte darauf, dass kein Spritzwasser unter die Kabine läuft und du zum Putzen noch drankommst.",
+          "Ist das Bad größer oder steht ein Abstellraum daneben, passt oft auch eine richtige Sauna mit Ofen. Die Liste bis 6 m² zeigt, was auf so eine Fläche passt."
         ],
-        "links_lead": "Wenig Stellfläche brauchen:",
+        "links_lead": "Wenig oder etwas mehr Platz:",
         "links": [
           {
             "href": "/de/indoor-sauna/1-person-sauna/",
             "label": "Kleine Saunen für 1 Person"
+          },
+          {
+            "href": "/de/vergleiche/sauna-bis-6-m2/",
+            "label": "Saunen bis 6 m²"
           }
         ]
       },
