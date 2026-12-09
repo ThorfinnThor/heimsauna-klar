@@ -84,10 +84,12 @@ function Block({ block, guide, number }: { block: PlanningBlock; guide: Planning
           <span>{String(number).padStart(2, "0")}</span>
           <div>
             <h2>{block.heading}</h2>
-            {block.paragraphs.map((paragraph) => <p data-editorial-copy="true" key={paragraph}>{paragraph}</p>)}
-            <InlineLinks lead={block.links_lead} links={block.links} />
+            <div className="planning-section-body">
+              {block.paragraphs.map((paragraph) => <p data-editorial-copy="true" key={paragraph}>{paragraph}</p>)}
+              {block.points ? <ul>{block.points.map((point) => <li key={point}>{point}</li>)}</ul> : null}
+              <InlineLinks lead={block.links_lead} links={block.links} />
+            </div>
           </div>
-          {block.points ? <ul>{block.points.map((point) => <li key={point}>{point}</li>)}</ul> : null}
         </section>
       </section>
     );
