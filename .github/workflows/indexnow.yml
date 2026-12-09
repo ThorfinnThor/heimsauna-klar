@@ -1,0 +1,42 @@
+name: IndexNow
+
+# After a push to main, Cloudflare builds and deploys the site on its own. This job keeps
+# the sitemap from before the push, waits until the new one is live and reports the pages
+# whose lastmod changed to Bing and the other IndexNow engines.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      all:
+        description: "Report every sitemap URL (only for the first submission)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Keep the sitemap from before this deployment
+        if: ${{ !inputs.all }}
+        run: curl -fsS "https://selectyoursauna.com/sitemap.xml?before=${GITHUB_SHA}" -o before-sitemap.xml
+      - uses: actions/checkout@v6
+        with:
+          path: repo
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - name: Report changed pages
+        if: ${{ !inputs.all }}
+        run: node repo/scripts/indexnow.mjs --before before-sitemap.xml
+      - name: Report all pages
+        if: ${{ inputs.all }}
+        run: node repo/scripts/indexnow.mjs --all

@@ -245,16 +245,25 @@
   },
   {
     "slug": "sauna-kosten",
-    "title": "Was kostet eine Heimsauna?",
-    "description": "Aktuelle Preise für Innensaunen, Gartensaunen und Infrarotkabinen aus über 500 Modellen, plus die Posten, die gern vergessen werden.",
-    "updated_at": "2026-11-23",
+    "title": "Was kostet eine Heimsauna? Preise von über 500 Modellen",
+    "description": "Was Innensaunen, Infrarotkabinen und Gartensaunen 2026 kosten: typische Preise nach Größe und Marke aus über 500 Modellen, dazu die Posten, die gern vergessen werden.",
+    "updated_at": "2026-12-09",
     "intro": [
-      "Infrarotkabinen und kleine Innensaunen gibt es ab rund 1.000 Euro, Gartensaunen kosten meist deutlich mehr. Das ist aber nur der Preis für den Karton. Ofen, Elektriker, Fundament und Lieferung entscheiden, was du am Ende bezahlst."
+      "Eine Infrarotkabine kostet typischerweise um 2.000 Euro, eine Innensauna gut 2.500 und eine Gartensauna fast doppelt so viel. Die Tabellen unten zeigen das für jede Größe und Marke. Dazu kommen Ofen, Elektriker, Fundament und Lieferung, und die entscheiden oft mehr als der Preis im Shop."
     ],
     "catalog_snapshot": "product_prices",
     "blocks": [
       {
         "type": "prices"
+      },
+      {
+        "type": "text",
+        "heading": "Was die Zahlen zeigen",
+        "paragraphs": [
+          "Bei Innensaunen macht die Größe weniger aus, als man denkt. Zwischen einer Kabine für zwei und einer für fünf liegt typischerweise nur knapp ein Tausender. Mehr Holz kostet nicht viel, teuer werden Glasfronten, Ausstattung und die Marke.",
+          "Im Garten ist die Spanne viel größer. Ein einfaches Fass gibt es ab etwa 1.600 Euro, ein Saunahaus mit Vorraum aus Thermoholz kostet ein Vielfaches. Hier lohnt es sich besonders, erst die Größe und dann den Preis festzulegen.",
+          "Bei den Marken liegen Home Deluxe, Artsauna und die Zelte von Morzh unten, Karibu in der Mitte. WEKA, Fjordholz und Harvia spielen in einer anderen Preisklasse. Das sagt nichts über die Qualität im Einzelnen, aber viel darüber, wo du suchen solltest."
+        ]
       },
       {
         "type": "text",
