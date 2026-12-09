@@ -14,35 +14,36 @@ export default function LegalPage() {
   return (
     <main>
       <SiteHeader />
-      <article className="wrap page legal">
-        <Breadcrumbs items={[{ label: "Start", href: "/de/" }, { label: "Impressum und Datenschutz" }]} />
-        <h1>Impressum und Datenschutz</h1>
-        <div className="text">
-          <section id="impressum">
-            <h2>{legal.impressum.title}</h2>
+      <article className="legal-page page-shell">
+        <Breadcrumbs items={[{ label: "Start", href: "/de/" }, { label: "Rechtliches" }]} />
+        <p className="eyebrow">Rechtliches</p>
+        <h1>Impressum{" "}<span>und Datenschutz.</span></h1>
+        <p className="legal-intro">{legal.notice}</p>
+
+        <section className="legal-block" id="impressum" aria-labelledby="impressum-title">
+          <p className="eyebrow">01</p>
+          <div>
+            <h2 id="impressum-title">{legal.impressum.title}</h2>
             <p>{legal.impressum.intro}</p>
-            <p>{legal.impressum.fields.map((field) => <span key={field}>{field}<br /></span>)}</p>
-            <p>E-Mail: <a href={`mailto:${legal.impressum.email}`}>{legal.impressum.email}</a></p>
-          </section>
+            <ul>{legal.impressum.fields.map((field) => <li key={field}>{field}</li>)}</ul>
+            <p>E-Mail: <a className="text-link" href={`mailto:${legal.impressum.email}`}>{legal.impressum.email}</a></p>
+          </div>
+        </section>
 
-          <section id="datenschutz">
-            <h2>{legal.privacy.title}</h2>
-            <p>{legal.privacy.intro}</p>
-            {legal.privacy.sections.map((section) => <div id={"id" in section ? section.id : undefined} key={section.title}><h3>{section.title}</h3><p>{section.copy}</p></div>)}
-          </section>
+        <section className="legal-block" id="datenschutz" aria-labelledby="privacy-title">
+          <p className="eyebrow">02</p>
+          <div><h2 id="privacy-title">{legal.privacy.title}</h2><p>{legal.privacy.intro}</p>{legal.privacy.sections.map((section) => <div className="legal-subsection" id={"id" in section ? section.id : undefined} key={section.title}><h3>{section.title}</h3><p>{section.copy}</p></div>)}</div>
+        </section>
 
-          <section id="affiliate">
-            <h2>{legal.affiliate.title}</h2>
-            <p>{legal.affiliate.intro}</p>
-            {legal.affiliate.sections.map((section) => <div key={section.title}><h3>{section.title}</h3><p>{section.copy}</p></div>)}
-            <p><Link href="/de/transparenz/affiliate/">Welche Shops uns eine Provision zahlen</Link></p>
-          </section>
+        <section className="legal-block" id="affiliate" aria-labelledby="affiliate-title">
+          <p className="eyebrow">03</p>
+          <div><h2 id="affiliate-title">{legal.affiliate.title}</h2><p>{legal.affiliate.intro}</p><p><Link className="text-link" href="/de/transparenz/affiliate/">Welche Shops uns eine Provision zahlen ↗</Link></p>{legal.affiliate.sections.map((section) => <div className="legal-subsection" key={section.title}><h3>{section.title}</h3><p>{section.copy}</p></div>)}</div>
+        </section>
 
-          <section id="rechtsquellen">
-            <h2>Gesetze und Quellen</h2>
-            <ul>{legal.references.map((reference) => <li key={reference.url}><a href={reference.url} target="_blank" rel="noreferrer">{reference.title}</a></li>)}</ul>
-          </section>
-        </div>
+        <section className="legal-block" id="rechtsquellen" aria-labelledby="legal-references-title">
+          <p className="eyebrow">04</p>
+          <div><h2 id="legal-references-title">Gesetze und Quellen</h2><ul>{legal.references.map((reference) => <li key={reference.url}><a className="text-link" href={reference.url} target="_blank" rel="noreferrer">{reference.title} ↗</a></li>)}</ul></div>
+        </section>
       </article>
       <SiteFooter />
     </main>

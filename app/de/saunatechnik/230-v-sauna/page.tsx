@@ -18,31 +18,38 @@ export default function PlugInSaunaPage() {
       <StructuredData data={articleJsonLd({ title: guide.title, description: guide.description, path, updatedAt: guide.updated_at, sources: guide.sources.map((source) => source.url) })} />
       <StructuredData data={breadcrumbJsonLd([{ name: "Start", path: "/de/" }, { name: "Ratgeber", path: "/de/planung/" }, { name: guide.title, path }])} />
       <SiteHeader />
-      <article className="wrap page">
-        <Breadcrumbs items={[{ label: "Start", href: "/de/" }, { label: "Ratgeber", href: "/de/planung/" }, { label: guide.title }]} />
-        <h1>{guide.title}</h1>
-        <p className="updated">Aktualisiert am {formatGermanDate(guide.updated_at)}</p>
-        <div className="text">
-          {guide.intro.map((paragraph) => <p className="lead" key={paragraph}>{paragraph}</p>)}
-          <p><Link className="btn" href="/de/vergleiche/230-v-sauna/">{count} Saunen für 230 Volt ansehen</Link></p>
-        </div>
-        {guide.sections.map((section) => (
-          <section className="text" key={section.heading}>
-            <h2>{section.heading}</h2>
-            {section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-          </section>
-        ))}
-        <section className="text">
-          <h2>Im Vergleich mit 400 Volt</h2>
-          <div className="table-wrap"><table>
-            <thead><tr><th scope="col"></th><th scope="col">230 Volt</th><th scope="col">400 Volt</th></tr></thead>
-            <tbody>{guide.comparison.map((row) => <tr key={row.label}><th scope="row">{row.label}</th><td>{row.v230}</td><td>{row.v400}</td></tr>)}</tbody>
-          </table></div>
-          <p>Mehr dazu: <Link href="/de/planung/230-v-vs-400-v-sauna/">230 V oder 400 V für die Sauna?</Link>, <Link href="/de/planung/saunagroesse-3-6-kw/">Wie groß darf eine Sauna mit 3,6 kW sein?</Link>, <Link href="/de/planung/temperatur-3-6-kw-sauna/">Wie heiß wird sie?</Link></p>
+      <article>
+        <header className="guide-hero page-shell">
+          <Breadcrumbs items={[{ label: "Start", href: "/de/" }, { label: "Ratgeber", href: "/de/planung/" }, { label: guide.title }]} />
+          <p className="eyebrow">Saunatechnik</p>
+          <h1>{guide.title}</h1>
+          <p className="content-byline">Aktualisiert am {formatGermanDate(guide.updated_at)}</p>
+          <div className="quick-answer"><strong>Kurz gesagt</strong><div>{guide.intro.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div></div>
+          <div className="guide-path-links"><Link className="button button-primary" href="/de/vergleiche/230-v-sauna/">{count} Saunen für 230 Volt ↗</Link></div>
+        </header>
+        <section className="guide-checks page-shell" aria-labelledby="checks-title">
+          <div><p className="eyebrow">Vier Fragen</p><h2 id="checks-title">Was du über 230 Volt wissen solltest</h2></div>
+          <ol>{guide.sections.map((section, index) => <li key={section.heading}><span>0{index + 1}</span><div><h3>{section.heading}</h3>{section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div></li>)}</ol>
         </section>
-        <section className="text sources">
-          <h2>Quellen</h2>
-          <ul>{guide.sources.map((source) => <li key={source.url}><a href={source.url} target="_blank" rel="noreferrer">{source.title}</a></li>)}</ul>
+        <section className="voltage-comparison page-shell" aria-labelledby="comparison-heading">
+          <div><p className="eyebrow">230 und 400 Volt</p><h2 id="comparison-heading">Im Vergleich mit 400 Volt</h2></div>
+          <table className="comparison-table">
+            <caption className="visually-hidden">230 Volt und 400 Volt</caption>
+            <thead><tr className="comparison-table-head"><th scope="col"></th><th scope="col">230 V</th><th scope="col">400 V</th></tr></thead>
+            <tbody>{guide.comparison.map((row) => <tr className="comparison-table-row" key={row.label}><th scope="row">{row.label}</th><td>{row.v230}</td><td>{row.v400}</td></tr>)}</tbody>
+          </table>
+        </section>
+        <section className="guide-sources page-shell">
+          <div><p className="eyebrow">Quellen</p><h2>Woher die Angaben stammen</h2></div>
+          <ol>{guide.sources.map((source) => (
+            <li key={source.url}>
+              <a className="guide-source-link guide-source-link-attributed" href={source.url} target="_blank" rel="noreferrer">
+                <span className="guide-source-publisher">{source.publisher}</span>
+                <span className="guide-source-title">{source.title}</span>
+                <span className="guide-source-arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+          ))}</ol>
         </section>
       </article>
       <SiteFooter />

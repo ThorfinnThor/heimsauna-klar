@@ -15,10 +15,15 @@ export default function UsSaunaCatalogPage() {
   const isResearchPreview = isUsResearchPreview();
   const products = isResearchPreview ? getUsResearchCatalogItems() : getUsPublicCatalogItems();
   return (
-    <div className="wrap page">
-      <h1>Home saunas</h1>
-      <p className="text">{products.length} saunas sold in the US, with size, seats and voltage. If something is missing, the manufacturer doesn&apos;t state it.</p>
-      <UsCatalog items={products} />
-    </div>
+    <>
+      <section className="page-hero page-shell us-catalog-hero">
+        <p className="eyebrow">All saunas</p>
+        <h1>Home saunas</h1>
+        <p>Saunas sold in the US, with size, seats and voltage. If something is missing, the manufacturer doesn’t state it.</p>
+      </section>
+      <section className="page-shell us-catalog-section">
+        <UsCatalog items={products} />
+      </section>
+    </>
   );
 }

@@ -4,7 +4,7 @@ import { getUsEditorialPages, isUsResearchPreview } from "@/lib/us/content";
 import { createUsPageMetadata } from "@/lib/us/seo";
 import { UsEditorialIndex } from "../_components/UsEditorial";
 
-export const metadata = createUsPageMetadata({ title: "Sauna brands in the United States", description: "Source-based profiles of sauna brands and their documented US configurations.", path: "/us/brands/", pageClass: "overview", hasPublishedContent: getUsEditorialPages("brand").length > 0 });
+export const metadata = createUsPageMetadata({ title: "Sauna brands in the United States", description: "What each sauna brand makes and how its models differ in size and power.", path: "/us/brands/", pageClass: "overview", hasPublishedContent: getUsEditorialPages("brand").length > 0 });
 
 export default function UsBrandIndexPage() {
   const isPreview = isUsResearchPreview();

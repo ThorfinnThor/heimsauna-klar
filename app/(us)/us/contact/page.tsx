@@ -7,7 +7,7 @@ import { UsTrustPageView } from "../_components/UsEditorial";
 const publicContactPage = getUsTrustPage("contact");
 export const metadata = createUsPageMetadata({
   title: publicContactPage?.title ?? "Contact Select Your Sauna",
-  description: publicContactPage?.description ?? "Contact Select Your Sauna about a product record, source or correction.",
+  description: publicContactPage?.description ?? "How to reach Select Your Sauna about a mistake, a missing spec or a question.",
   path: "/us/contact/",
   pageClass: "detail",
   publicationStatus: publicContactPage?.publication_status ?? "draft",
