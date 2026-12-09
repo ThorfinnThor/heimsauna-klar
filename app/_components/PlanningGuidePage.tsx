@@ -7,6 +7,8 @@ import {
   getNicheFit,
   getPlanningGuide,
   getPlanningJourney,
+  getPriceByBrand,
+  getPriceByCapacity,
   getPriceSnapshot,
   type PlanningBlock,
   type PlanningGuide,
@@ -97,12 +99,32 @@ function Block({ block, guide, number }: { block: PlanningBlock; guide: Planning
 }
 
 function PriceSnapshot() {
+  const range = (row: { lower: number; upper: number }) => `${shortPrice(Math.round(row.lower))} bis ${shortPrice(Math.round(row.upper))}`;
   return (
     <section className="price-snapshot page-shell" aria-labelledby="price-snapshot-title" data-page-module="prices">
-      <div className="price-snapshot-head"><div><p className="eyebrow">Aktuelle Preise</p><h2 id="price-snapshot-title">Was die Saunen gerade kosten</h2></div><p>Gezählt sind alle Angebote, die wir kennen. Lieferung, Aufbau und Elektriker sind nicht dabei.</p></div>
+      <div className="price-snapshot-head"><div><p className="eyebrow">Aktuelle Preise</p><h2 id="price-snapshot-title">Was die Saunen gerade kosten</h2></div><p>Für jedes Modell zählt das günstigste aktuelle Angebot. Lieferung, Aufbau und Elektriker sind nicht dabei. Die Zahlen werden bei jeder Veröffentlichung neu aus unserer Liste berechnet.</p></div>
       <div className="price-snapshot-grid">{getPriceSnapshot().map((item) => (
         <article key={item.id}><small>{item.label} · {item.count} Preise</small><strong>{shortPrice(Math.round(item.median))}</strong><span>Die Hälfte kostet weniger. Spanne {shortPrice(item.minimum)} bis {shortPrice(item.maximum)}.</span></article>
       ))}</div>
+      <div className="footprint-data">
+        {getPriceByCapacity().map((group) => (
+          <div className="footprint-group" key={group.id}>
+            <h3>{group.label} nach Personenzahl</h3>
+            <div className="collection-table-wrap"><table className="footprint-table">
+              <thead><tr><th scope="col">Größe</th><th scope="col">Modelle</th><th scope="col">Typischer Preis</th><th scope="col">Mittlere Hälfte</th></tr></thead>
+              <tbody>{group.rows.map((row) => <tr key={row.label}><th scope="row">{row.label}</th><td>{row.count}</td><td>{shortPrice(Math.round(row.median))}</td><td>{range(row)}</td></tr>)}</tbody>
+            </table></div>
+          </div>
+        ))}
+        <div className="footprint-group">
+          <h3>Nach Marke</h3>
+          <div className="collection-table-wrap"><table className="footprint-table">
+            <thead><tr><th scope="col">Marke</th><th scope="col">Modelle</th><th scope="col">Typischer Preis</th><th scope="col">Mittlere Hälfte</th></tr></thead>
+            <tbody>{getPriceByBrand().map((row) => <tr key={row.label}><th scope="row">{row.label}</th><td>{row.count}</td><td>{shortPrice(Math.round(row.median))}</td><td>{range(row)}</td></tr>)}</tbody>
+          </table></div>
+          <p>Typischer Preis heißt: Die Hälfte der Modelle ist günstiger, die Hälfte teurer. In der mittleren Hälfte liegt jedes zweite Modell. Marken mit weniger als acht Modellen in unserer Liste fehlen hier.</p>
+        </div>
+      </div>
     </section>
   );
 }

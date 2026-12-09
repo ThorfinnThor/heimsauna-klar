@@ -121,3 +121,58 @@ export function getNicheFit(sizes: Array<{ width: number; depth: number }>): Nic
     };
   });
 }
+
+export type PriceRow = { label: string; count: number; lower: number; median: number; upper: number };
+
+function quartiles(values: number[]) {
+  const sorted = values.toSorted((a, b) => a - b);
+  const at = (share: number) => {
+    const position = (sorted.length - 1) * share;
+    const low = Math.floor(position);
+    return sorted[low] + (sorted[Math.ceil(position)] - sorted[low]) * (position - low);
+  };
+  return { lower: at(0.25), median: at(0.5), upper: at(0.75) };
+}
+
+function cheapestPrice(product: (typeof products)[number]) {
+  const prices = getEligibleOffers(product).map((offer) => offer.price);
+  return prices.length > 0 ? Math.min(...prices) : null;
+}
+
+function priceRow(label: string, group: typeof products): PriceRow | null {
+  const prices = group.map(cheapestPrice).filter((price): price is number => price !== null);
+  if (prices.length < 4) return null;
+  return { label, count: prices.length, ...quartiles(prices) };
+}
+
+// Cheapest current offer per model, grouped by type and number of people.
+export function getPriceByCapacity() {
+  const groups = [
+    { id: "indoor", label: "Innensauna", match: (product: (typeof products)[number]) => product.category === "indoor" },
+    { id: "infrared", label: "Infrarotkabine", match: (product: (typeof products)[number]) => product.category === "infrared" },
+    { id: "outdoor", label: "Gartensauna", match: (product: (typeof products)[number]) => product.category === "outdoor" },
+  ];
+  const sizes = [
+    { label: "1 Person", match: (people: number) => people === 1 },
+    { label: "2 Personen", match: (people: number) => people === 2 },
+    { label: "3 Personen", match: (people: number) => people === 3 },
+    { label: "4 Personen", match: (people: number) => people === 4 },
+    { label: "5 Personen", match: (people: number) => people === 5 },
+    { label: "6 und mehr", match: (people: number) => people >= 6 },
+  ];
+  return groups.map((group) => ({
+    id: group.id,
+    label: group.label,
+    rows: sizes.flatMap((size) => priceRow(size.label, products.filter((product) => group.match(product) && size.match(product.people.max))) ?? []),
+  }));
+}
+
+export function getPriceByBrand(minimum = 8) {
+  const brands = [...new Set(products.map((product) => product.brand))];
+  return brands
+    .flatMap((brand) => {
+      const row = priceRow(brand, products.filter((product) => product.brand === brand));
+      return row && row.count >= minimum ? [row] : [];
+    })
+    .toSorted((a, b) => a.median - b.median);
+}
