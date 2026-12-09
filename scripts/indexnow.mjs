@@ -33,6 +33,10 @@ async function text(path) {
   return response.text();
 }
 
+async function assertKeyLive() {
+  if ((await text(`/${INDEXNOW_KEY}.txt`)).trim() !== INDEXNOW_KEY) throw new Error("The key file does not match");
+}
+
 async function submit(urls) {
   const host = new URL(SITE).host;
   const response = await fetch("https://api.indexnow.org/indexnow", {
@@ -47,8 +51,8 @@ async function submit(urls) {
 
 async function main() {
   const args = process.argv.slice(2);
-  if ((await text(`/${INDEXNOW_KEY}.txt`)).trim() !== INDEXNOW_KEY) throw new Error("The key file is not live yet");
   if (args.includes("--all")) {
+    await assertKeyLive();
     await submit([...parseSitemap(await text("/sitemap.xml")).keys()]);
     return;
   }
@@ -58,6 +62,8 @@ async function main() {
   for (let attempt = 0; attempt < 48; attempt += 1) {
     const urls = changedUrls(before, parseSitemap(await text(`/sitemap.xml?indexnow=${Date.now()}`)));
     if (urls.length > 0) {
+      // Checked only now: the key file arrives with the same deployment as the new sitemap.
+      await assertKeyLive();
       await submit(urls);
       return;
     }
